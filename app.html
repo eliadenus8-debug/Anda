@@ -697,10 +697,10 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       var cx = r ? r.left + r.width / 2 : w / 2;
       var cy = r ? r.top + r.height / 2 : h * 0.45;
       var parts = [], i;
-      for (i = 0; i < 110; i++) {
-        var a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 8;
-        parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.2, g: 0.17 + Math.random() * 0.13,
-          s: 3 + Math.random() * 5, c: colors[i % colors.length], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.34 });
+      for (i = 0; i < 150; i++) {
+        var a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 9.5;
+        parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.2, g: 0.15 + Math.random() * 0.12,
+          s: 4 + Math.random() * 6, c: colors[i % colors.length], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.34 });
       }
       var t0 = performance.now();
       function frame(t) {
@@ -710,11 +710,11 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
           var p = parts[k];
           p.vy += p.g; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.max(0, 1 - el / 1750);
-          ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.68);
+          ctx.globalAlpha = Math.max(0, 1 - el / 2300);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.7);
           ctx.restore();
         }
-        if (el < 1750) { requestAnimationFrame(frame); }
+        if (el < 2300) { requestAnimationFrame(frame); }
         else if (cv.parentNode) { cv.parentNode.removeChild(cv); }
       }
       requestAnimationFrame(frame);
