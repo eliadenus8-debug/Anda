@@ -671,6 +671,13 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
 
   /* expose a small hook for screenshots */
   window.__andaOpen = openPart;
+
+  /* 홈 화면 앱(PWA): service worker 등록 — https에서만 */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
