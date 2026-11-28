@@ -710,11 +710,11 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
           var p = parts[k];
           p.vy += p.g; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.max(0, 1 - el / 2300);
+          ctx.globalAlpha = Math.max(0, 1 - el / 3000);
           ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.7);
           ctx.restore();
         }
-        if (el < 2300) { requestAnimationFrame(frame); }
+        if (el < 3000) { requestAnimationFrame(frame); }
         else if (cv.parentNode) { cv.parentNode.removeChild(cv); }
       }
       requestAnimationFrame(frame);
