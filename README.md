@@ -44,6 +44,27 @@ python3 anda-office/final_shots.py  # downloads/ 프리뷰 3종 생성
 
 `verify.py` 최종 결과: 320·360·390·430px 및 768·1280px에서 배지 겹침 0, 가로 스크롤 없음, 콘솔 에러 0. 메모 추가/체크/삭제/새로고침 유지, 움직임 토글 유지, 배지 8개 모두 시트 열림 확인.
 
+## 배포 (GitHub Pages · 홈 화면 앱)
+
+- 사이트: https://eliadenus8-debug.github.io/anda-office/
+- 저장소: https://github.com/eliadenus8-debug/anda-office (Public)
+- 나머지 파일은 `downloads/anda_office.html` 하나로도 동작합니다(오프라인용).
+
+### 업데이트할 때
+
+`app.html`을 고친 뒤 아래 한 줄이면 빌드 → 커밋 → 푸시 → Pages 확인까지 끝납니다.
+
+```bash
+bash anda-office/deploy.sh "무엇을 바꿨는지"
+```
+
+### 홈 화면에 추가
+
+- **Android(Chrome)**: 사이트 접속 → 우측 상단 ⋮ → "홈 화면에 추가" (또는 "앱 설치")
+- **iPhone(Safari)**: 접속 → 공유 → "홈 화면에 추가"
+
+`manifest.json`(standalone, 테마 #7B5035)과 `icon-192/512.png`(오피스 맵의 연분홍 캐릭터 크롭)이 들어 있어 주소창 없는 앱처럼 열립니다.
+
 ## 만든 날
 
 2026-11-28 (토) · 얀
