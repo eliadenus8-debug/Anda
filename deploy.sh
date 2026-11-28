@@ -3,8 +3,8 @@
 # 사용법: bash anda-office/deploy.sh ["커밋 메시지"]
 set -euo pipefail
 
-REPO="eliadenus8-debug/anda-office"
-SITE="https://eliadenus8-debug.github.io/anda-office/"
+REPO="eliadenus8-debug/Anda"
+SITE="https://eliadenus8-debug.github.io/Anda/"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 MSG="${1:-안다 비서실 업데이트 $(date '+%Y-%m-%d %H:%M')}"
 

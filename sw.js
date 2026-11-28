@@ -1,7 +1,7 @@
 /* 안다 비서실 — 서비스 워커
    홈 화면 앱 설치 조건 + 오프라인 열람용. HTML은 항상 네트워크 우선이라
    업데이트하면 바로 새 화면이 뜨고, 인터넷이 없을 때만 캐시를 씁니다. */
-var CACHE = 'anda-office-v2';
+var CACHE = 'anda-office-v3';
 var ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', function (e) {
   /* 화면(HTML): 네트워크 우선 → 실패하면 캐시 */
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(function (res) {
           var cp = res.clone();
           caches.open(CACHE).then(function (c) { c.put('./index.html', cp); });

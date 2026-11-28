@@ -46,8 +46,8 @@ python3 anda-office/final_shots.py  # downloads/ 프리뷰 3종 생성
 
 ## 배포 (GitHub Pages · 홈 화면 앱)
 
-- 사이트: https://eliadenus8-debug.github.io/anda-office/
-- 저장소: https://github.com/eliadenus8-debug/anda-office (Public)
+- 사이트: https://eliadenus8-debug.github.io/Anda/
+- 저장소: https://github.com/eliadenus8-debug/Anda (Public)
 - 나머지 파일은 `downloads/anda_office.html` 하나로도 동작합니다(오프라인용).
 
 ### 업데이트할 때
@@ -63,7 +63,9 @@ bash anda-office/deploy.sh "무엇을 바꿨는지"
 - **Android(Chrome)**: 사이트 접속 → 우측 상단 ⋮ → "홈 화면에 추가" (또는 "앱 설치")
 - **iPhone(Safari)**: 접속 → 공유 → "홈 화면에 추가"
 
-`manifest.json`(standalone, 테마 #7B5035)과 `icon-192/512.png`(오피스 맵의 연분홍 캐릭터 크롭)이 들어 있어 주소창 없는 앱처럼 열립니다.
+`manifest.json`(standalone, 테마 #7B5035)과 `icon-192/512.png`(오피스 맵의 연분홍 캐릭터 크롭), `sw.js`(service worker)가 들어 있어 주소창 없는 앱처럼 열립니다. `sw.js`는 화면(HTML)은 네트워크 우선이라 업데이트가 바로 반영되고, 인터넷이 없을 때만 캐시를 씁니다.
+
+> 저장소 이름을 바꾸면 주소도 바뀝니다(예: `Anda` → `anda-office`). 그때는 `deploy.sh`의 `REPO`·`SITE`와 이 문서의 주소도 같이 고치고, 홈 화면 아이콘은 지우고 다시 추가하면 됩니다.
 
 ## 만든 날
 
