@@ -700,7 +700,7 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       for (i = 0; i < 150; i++) {
         var a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 9.5;
         parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.2, g: 0.15 + Math.random() * 0.12,
-          s: 4 + Math.random() * 6, c: colors[i % colors.length], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.34 });
+          s: 6 + Math.random() * 8, c: colors[i % colors.length], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.34 });
       }
       var t0 = performance.now();
       function frame(t) {
