@@ -1,0 +1,15 @@
+# 로컬 검증용 (배포에는 불필요)
+verify.py
+shot.py
+final_shots.py
+check_icon.png
+tmp_icon_check.png
+
+# build.py가 만드는 중간 파일 (index.html에 base64로 내장됨)
+office_map.jpg
+
+# 로컬 도구 캐시
+.libs/
+.cache/
+.tmp/
+__pycache__/

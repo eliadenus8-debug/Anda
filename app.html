@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7B5035">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="안다 비서실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>안다 비서실</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --bg:#F6F1EA;--card:#FFFFFF;--brown:#7B5035;--brown-2:#5E3B26;--brown-3:#9A7A63;
+  --ink:#3B2C23;--muted:#9A8778;--line:#EFE6D9;--sand:#FBF3E7;
+  --green:#35B87C;--pink:#F2A9BE;
+}
+body{
+  font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  background:#EDE3D6;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 620px at 18% -8%,#FFFBF5 0%,transparent 62%),
+  radial-gradient(760px 520px at 102% 102%,#F4E7D7 0%,transparent 58%),#EDE3D6}
+.phone{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:36px;
+  box-shadow:0 0 0 1px rgba(122,85,60,.05),0 22px 60px rgba(92,62,40,.10)}
+@media(min-width:520px){.phone{margin:22px auto;min-height:calc(100vh - 44px)}}
+
+/* ---------- top ---------- */
+.topbar{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(180deg,#FAF5EE 0%,#F6F1EA 84%,rgba(246,241,234,.9) 100%);
+  backdrop-filter:saturate(140%) blur(10px)}
+.hero{display:flex;align-items:center;gap:12px;padding:15px 16px 10px}
+.avatar{width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:24px;
+  background:radial-gradient(circle at 34% 28%,#FCEED6,#ECD4B0 68%,#E2C39A);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),0 4px 10px rgba(150,110,70,.18)}
+.hero h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.15}
+.hero .sub{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--brown-3);margin-top:3px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(53,184,124,.14);flex:0 0 auto}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:800;color:#54402F;box-shadow:0 2px 7px rgba(120,85,55,.07)}
+.tabs{display:flex;gap:7px;padding:4px 14px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 0;min-width:60px;border:1px solid #EFE5D7;background:#FFFDFB;border-radius:16px;padding:9px 3px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:10.5px;font-weight:800;
+  color:#7A6656;letter-spacing:-.4px;cursor:pointer;transition:transform .16s,background .2s,box-shadow .2s;
+  box-shadow:0 2px 6px rgba(120,85,55,.05)}
+.tab .em{font-size:16px;line-height:1}
+.tab:active{transform:scale(.96)}
+.tab.active{background:linear-gradient(160deg,#8C5D3E,#6B4328);color:#fff;border-color:#6B4328;
+  box-shadow:0 8px 18px rgba(108,69,41,.28)}
+
+/* ---------- layout ---------- */
+main{padding:4px 14px 24px}
+.view{display:none}
+.view.active{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid #F2E9DD;border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(110,74,50,.07)}
+.card+.card{margin-top:11px}
+.pillrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--sand);border:1px solid #F1E3D0;color:var(--brown);
+  font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:-.2px}
+.date{font-size:10.5px;color:#AE9C8B;font-weight:700}
+h2.lead{font-size:19px;font-weight:800;letter-spacing:-.6px;margin:12px 0 6px;line-height:1.4}
+p.desc{font-size:12.5px;color:#8B7868;line-height:1.72;margin:0;letter-spacing:-.1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #EFE5D8;border-radius:999px;
+  padding:7px 11px;font:inherit;font-size:11px;font-weight:800;color:#6A5748;box-shadow:0 2px 5px rgba(120,85,55,.05);letter-spacing:-.2px}
+.chip.toggle{cursor:pointer;transition:.2s}
+.chip.toggle b{font-weight:900;color:#B4763A}
+.chip.toggle.on{background:#FFF4E6;border-color:#F0D9BE}
+.chip.toggle.off{color:#A5937F;background:#FBFAF8}
+.chip.toggle.off b{color:#A5937F}
+
+/* ---------- office map ---------- */
+.mapcard{margin-top:12px;padding:9px;background:#fff;border:1px solid #F2E9DD;border-radius:24px;box-shadow:0 10px 26px rgba(110,74,50,.09)}
+.mapwrap{position:relative;border-radius:19px;overflow:hidden;background:#FBF6EF;line-height:0}
+.mapwrap img{display:block;width:100%;height:auto}
+.badge{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:rgba(255,255,255,.95);
+  border:1px solid #E4D2BF;border-radius:999px;padding:4px 9px;font:inherit;font-size:10.5px;font-weight:800;
+  letter-spacing:-.4px;color:#4A3527;white-space:nowrap;box-shadow:0 3px 8px rgba(90,60,40,.16);cursor:pointer;
+  transition:transform .16s,box-shadow .16s,background .16s;line-height:1.35}
+.badge>span{display:inline-block;animation:bob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.badge:active{transform:translate(-50%,-50%) scale(.93)}
+@media(hover:hover){.badge:hover{background:#fff;box-shadow:0 7px 15px rgba(90,60,40,.24);transform:translate(-50%,-50%) scale(1.07)}}
+.badge[data-part="chief"]{background:linear-gradient(180deg,#FFF7F9,#FFE8EE);border-color:#F3B5C7;color:#8C3B56;
+  box-shadow:0 4px 12px rgba(219,116,148,.3)}
+.badge[data-part="chief"]::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:1.5px solid rgba(243,181,199,.6);
+  animation:ring 2.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.97);opacity:.85}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
+.no-motion .badge[data-part="chief"]::after{animation:none;opacity:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.no-motion .badge>span{animation:none}
+.no-motion .badge{transition:none}
+.no-motion .badge:hover{transform:translate(-50%,-50%)}
+.mapfoot{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;color:#A8957F;padding:9px 2px 3px;font-weight:700}
+
+/* ---------- rows / rules ---------- */
+.rule{display:flex;gap:11px;padding:13px;border-radius:17px;background:#fff;border:1px solid #F2E9DD;box-shadow:0 6px 16px rgba(110,74,50,.05)}
+.rule+.rule{margin-top:9px}
+.rule .ic{width:34px;height:34px;border-radius:11px;background:var(--sand);display:grid;place-items:center;font-size:16px;flex:0 0 auto;border:1px solid #F1E3D0}
+.rule h4{margin:0;font-size:13px;font-weight:800;letter-spacing:-.35px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rule p{margin:4px 0 0;font-size:11.5px;color:#8B7868;line-height:1.62;letter-spacing:-.1px}
+.tag{font-size:9.5px;font-weight:800;color:#A9855F;background:#FBF3E7;border-radius:999px;padding:2px 7px;letter-spacing:-.2px}
+
+/* ---------- schedule ---------- */
+.group{margin-top:15px}
+.group>h4{font-size:11px;font-weight:800;color:#A08D7C;letter-spacing:.1px;margin:0 0 8px 4px}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #F2E9DD;border-radius:16px;padding:11px 12px;box-shadow:0 5px 14px rgba(110,74,50,.05)}
+.item+.item{margin-top:7px}
+.time{flex:0 0 52px;font-size:10.5px;font-weight:800;color:var(--brown);background:#FBF3E7;border-radius:9px;padding:5px 0;text-align:center;letter-spacing:-.3px}
+.item .body{flex:1;min-width:0}
+.item .body b{display:block;font-size:12.5px;font-weight:800;color:#3B2C23;letter-spacing:-.25px}
+.item .body span{display:block;font-size:10.5px;color:#9A8778;margin-top:2px;line-height:1.5;letter-spacing:-.1px}
+.st{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:999px;padding:4px 8px;letter-spacing:-.2px}
+.st.done{background:#EAF7F0;color:#2E9C69}
+.st.wait{background:#FFF4E6;color:#B4763A}
+.st.soon{background:#F3EFEA;color:#8C7A6A}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.stat{background:#fff;border:1px solid #F2E9DD;border-radius:18px;padding:13px 12px;box-shadow:0 6px 16px rgba(110,74,50,.06)}
+.stat .k{font-size:10px;color:#A08D7C;font-weight:800;letter-spacing:-.2px}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.9px;margin-top:6px;color:#3B2C23;line-height:1.1}
+.stat .v small{font-size:11.5px;font-weight:800;margin-left:1px;letter-spacing:-.3px}
+.stat .d{font-size:9.5px;color:#9A8778;margin-top:5px;font-weight:700;line-height:1.45;letter-spacing:-.1px}
+.stat.hi{background:linear-gradient(158deg,#FFF8F0,#FFEEDD);border-color:#F3DEC5}
+.stat.hi .v{color:#8A5327}
+.partrow{display:flex;align-items:center;gap:9px;padding:9px 2px}
+.partrow+.partrow{border-top:1px solid #F5EDE3}
+.partrow .n{font-size:12px;font-weight:800;color:#3B2C23;letter-spacing:-.2px}
+.partrow .s{font-size:10.5px;color:#9A8778;margin-left:auto;text-align:right;font-weight:700}
+
+/* ---------- memo ---------- */
+.memo-add{display:flex;gap:8px;margin-top:12px}
+.memo-add input{flex:1;min-width:0;border:1px solid #EFE5D8;background:#FCF9F4;border-radius:14px;padding:11px 13px;
+  font:inherit;font-size:12.5px;color:#3B2C23;outline:none;transition:.18s}
+.memo-add input::placeholder{color:#BCAB9B}
+.memo-add input:focus{border-color:#DFC3A6;background:#fff;box-shadow:0 0 0 3px rgba(200,160,120,.12)}
+.memo-add button{border:0;border-radius:14px;background:linear-gradient(160deg,#8C5D3E,#6B4328);color:#fff;font:inherit;
+  font-size:12.5px;font-weight:800;padding:0 16px;cursor:pointer;box-shadow:0 6px 14px rgba(108,69,41,.24)}
+.memo-add button:active{transform:scale(.97)}
+.memo{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid #F2E9DD;box-shadow:0 4px 12px rgba(110,74,50,.04)}
+.memo+.memo{margin-top:7px}
+.memo .ck{width:21px;height:21px;border-radius:7px;border:1.5px solid #DCCBB8;background:#fff;display:grid;place-items:center;
+  font-size:11px;color:#fff;cursor:pointer;flex:0 0 auto;margin-top:1px;transition:.18s;font-weight:900}
+.memo.done .ck{background:var(--green);border-color:var(--green)}
+.memo .txt{flex:1;font-size:12.5px;line-height:1.55;color:#4A382C;letter-spacing:-.15px;word-break:keep-all}
+.memo.done .txt{color:#AB9A8A;text-decoration:line-through;text-decoration-color:#D8C8B8}
+.memo .del{border:0;background:transparent;color:#CFBFAF;font-size:15px;cursor:pointer;padding:0 1px;line-height:1.2}
+.memo .del:active{color:#B4763A}
+.empty{padding:24px 8px;text-align:center;font-size:12px;color:#AE9C8B;font-weight:700}
+.footnote{margin-top:12px;font-size:10px;color:#B3A291;text-align:center;font-weight:700;letter-spacing:-.1px}
+.sectionhead{display:flex;align-items:baseline;justify-content:space-between;margin:18px 4px 9px}
+.sectionhead h3{margin:0;font-size:13px;font-weight:800;letter-spacing:-.4px;color:#4A382C}
+.sectionhead span{font-size:10px;color:#AE9C8B;font-weight:800}
+.appfoot{margin:20px 0 6px;text-align:center;font-size:10.5px;color:#B3A291;font-weight:700;line-height:1.8;letter-spacing:-.1px}
+.appfoot b{color:#A9855F;font-weight:800}
+
+/* ---------- sheet ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(58,38,26,.42);backdrop-filter:blur(3px);opacity:0;pointer-events:none;
+  visibility:hidden;transition:opacity .24s,visibility 0s linear .24s;z-index:60}
+.backdrop.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .24s,visibility 0s}
+.sheet{position:fixed;left:50%;bottom:0;width:min(430px,100%);transform:translate(-50%,103%);background:#fff;
+  border-radius:28px 28px 0 0;max-height:84vh;overflow-y:auto;z-index:61;visibility:hidden;outline:none;
+  transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear .34s;
+  padding:0 18px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -14px 44px rgba(60,40,26,.24);-webkit-overflow-scrolling:touch}
+.sheet.open{transform:translate(-50%,0);visibility:visible;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s}
+.grab{position:sticky;top:0;background:#fff;padding:9px 0 4px;margin:0 -18px 4px;text-align:center;z-index:2}
+.grab i{display:inline-block;width:38px;height:4px;border-radius:99px;background:#E8DCCD}
+.sheet-head{display:flex;align-items:center;gap:11px;margin:4px 0 2px}
+.sheet-em{width:44px;height:44px;border-radius:14px;background:var(--sand);display:grid;place-items:center;font-size:21px;border:1px solid #F1E3D0;flex:0 0 auto}
+.sheet h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.sheet .meta{font-size:10.5px;color:#A08D7C;font-weight:800;margin-top:3px;letter-spacing:-.1px}
+.sheet .close{margin-left:auto;border:0;background:#F7F2EB;color:#8B7868;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;flex:0 0 auto}
+.sheet .intro{font-size:12px;color:#7E6B5C;line-height:1.65;margin:10px 0 2px;letter-spacing:-.1px}
+.rowlist{margin:11px 0 0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:10px;padding:11px 12px;background:#FCF8F2;border:1px solid #F3EADD;border-radius:14px}
+.row .ic{font-size:15px;line-height:1.35;flex:0 0 auto}
+.row .tx{font-size:11.5px;line-height:1.6;color:#5C4A3D;letter-spacing:-.1px}
+.row .tx b{display:block;font-size:12px;color:#3B2C23;font-weight:800;letter-spacing:-.3px;margin-bottom:2px}
+.note{margin-top:11px;background:linear-gradient(180deg,#FFF6F8,#FFF0F4);border:1px solid #FBDCE5;border-radius:16px;
+  padding:12px 13px;font-size:11.5px;color:#8A4A5F;line-height:1.65;font-weight:700;letter-spacing:-.15px}
+.sheet .cta{margin-top:14px;width:100%;border:0;border-radius:16px;background:linear-gradient(160deg,#8C5D3E,#6B4328);
+  color:#fff;font:inherit;font-size:13px;font-weight:800;padding:13px;cursor:pointer}
+.sheet .cta:focus{outline:none}
+.sheet .cta:focus-visible{outline:2px solid #8C5D3E;outline-offset:3px}
+.badge:focus{outline:none}
+.badge:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
+button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
+@media(max-width:380px){.badge{font-size:9.5px;padding:3px 7px;letter-spacing:-.5px}
+  .tab{font-size:10px;min-width:56px}.hero h1{font-size:21px}}
+@media(max-width:340px){
+  .badge{font-size:8.8px;padding:2.5px 6px}
+  .badge[data-part="meeting"]{--y:45%}
+  .badge[data-part="blog"]{--y:52%}
+  .badge[data-part="survey"]{--y:62%}
+  .badge[data-part="canvas"]{--y:70%}
+  .badge[data-part="shopping"]{--y:75%}
+  .badge[data-part="family"]{--y:82%}
+  .badge[data-part="lounge"]{--y:87%}
+}
+@media(min-width:520px){
+  .phone{border-radius:28px;box-shadow:0 0 0 1px rgba(122,85,60,.06),0 24px 64px rgba(92,62,40,.16)}
+  .topbar{border-radius:28px 28px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="topbar">
+    <div class="hero">
+      <div class="avatar">👑</div>
+      <div>
+        <h1>안다 비서실</h1>
+        <div class="sub"><span class="dot"></span>안다님 전용 · 얀 본부</div>
+      </div>
+      <div class="status"><span class="dot"></span>가동 중</div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
+      <button class="tab active" role="tab" aria-selected="true" data-view="map"><span class="em">🗺️</span>오피스 맵</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="meet"><span class="em">💬</span>회의실</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="work"><span class="em">📋</span>작업실</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="status"><span class="em">📊</span>비서현황</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="memo"><span class="em">📝</span>메모</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ======== 1. 오피스 맵 ======== -->
+    <section class="view active" id="view-map" role="tabpanel">
+      <div class="card">
+        <div class="pillrow">
+          <span class="pill">👑 안다 비서실 본부</span>
+          <span class="date">11-28 (토) 기준</span>
+        </div>
+        <h2 class="lead">안다님, 5개 파트가 대기 중이에요</h2>
+        <p class="desc">방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
+        <div class="chips">
+          <button class="chip toggle on" id="motionBtn" aria-pressed="true">✨ 움직임 <b id="motionState">ON</b></button>
+          <span class="chip">🟢 5개 파트 가동</span>
+          <span class="chip">👥 얀 외 5파트</span>
+        </div>
+      </div>
+
+      <div class="mapcard">
+        <div class="mapwrap">
+          <img src="{{IMG}}" alt="안다 비서실 오피스 맵 — 지휘실, 대회의실, 5개 파트 책상, 라운지" decoding="async">
+          <button class="badge" data-part="chief" style="--x:60%;--y:37%;--d:0s"><span>🎯 지휘실(얀)</span></button>
+          <button class="badge" data-part="meeting" style="--x:16%;--y:47%;--d:.5s"><span>🏛️ 대회의실</span></button>
+          <button class="badge" data-part="blog" style="--x:29%;--y:54%;--d:1s"><span>✍️ 블로그·티스토리</span></button>
+          <button class="badge" data-part="survey" style="--x:57%;--y:60%;--d:1.4s"><span>🎁 설문·체험단</span></button>
+          <button class="badge" data-part="canvas" style="--x:69%;--y:68%;--d:.3s"><span>🎨 미리캔버스·공모전</span></button>
+          <button class="badge" data-part="shopping" style="--x:29%;--y:72%;--d:1.8s"><span>🛍️ 쇼핑·리뷰</span></button>
+          <button class="badge" data-part="family" style="--x:47%;--y:79%;--d:.8s"><span>📅 가족·일정</span></button>
+          <button class="badge" data-part="lounge" style="--x:74%;--y:84%;--d:2.2s"><span>☕ 라운지</span></button>
+        </div>
+        <div class="mapfoot">👆 배지를 탭하면 오늘 기준 현황이 열려요</div>
+      </div>
+    </section>
+
+    <!-- ======== 2. 회의실 ======== -->
+    <section class="view" id="view-meet" role="tabpanel">
+      <div class="card">
+        <div class="pillrow"><span class="pill">🤝 합의 기록</span><span class="date">계속 적용 중</span></div>
+        <h2 class="lead">안다님과 얀이 정한 규칙</h2>
+        <p class="desc">한 번 정하면 계속 지켜요. 바꾸고 싶을 때는 말씀만 주세요. 얀이 바로 맞춰요.</p>
+        <div class="chips"><span class="chip">📌 8개 확정</span><span class="chip">🔁 매일 적용</span></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="rule">
+          <div class="ic">📸</div>
+          <div><h4>사진·관련글은 OG 링크 카드로 <span class="tag">11-17</span></h4>
+          <p>관련글은 대표사진이 뜨는 OG 카드 + 한 줄 설명으로 연결. 같은 사진이 두 번 들어가면 바로 교체.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">📝</div>
+          <div><h4>발행 전엔 무조건 임시저장 <span class="tag">계속 적용</span></h4>
+          <p>글은 임시저장으로 올리고 안다님이 확인한 뒤 발행. 발행 버튼은 안다님 손에.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">🆓</div>
+          <div><h4>결제하는 체험단은 안 해요 <span class="tag">11-19</span></h4>
+          <p>선결제 후 페이백은 제외. 배송비 포함 0원인 무료 체험만 응모해요.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">🙅</div>
+          <div><h4>비로그인으로 되는 설문만 <span class="tag">계속 적용</span></h4>
+          <p>공공기관 설문은 로그인·개인정보 입력 없이 응모되는 것만 골라서 진행.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">💬</div>
+          <div><h4>말투는 두 가지로 나눠서 <span class="tag">11-20</span></h4>
+          <p>정보성·후기 원고는 like_a_bee 말투, 서평은 기존 서평 말투. AI 같은 문장은 쓰지 않아요.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">☎️</div>
+          <div><h4>전화·결제·카톡은 확인 후 <span class="tag">계속 적용</span></h4>
+          <p>밖으로 나가는 일(전화·문자·카톡·결제)은 안다님 확인을 받고 나서 움직여요.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">📈</div>
+          <div><h4>반복 작업은 최대치부터 <span class="tag">계속 적용</span></h4>
+          <p>규칙 안에서 가능한 최대치를 먼저 제안하고, 필요하면 안다님이 줄여요. 작게 잡아두지 않아요.</p></div>
+        </div>
+        <div class="rule">
+          <div class="ic">🌙</div>
+          <div><h4>밤샘 작업은 아침에 보고 <span class="tag">계속 적용</span></h4>
+          <p>자는 동안 맡긴 일은 다음 날 6시 10분 브리핑에서 결과부터 알려드려요.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 3. 작업실 ======== -->
+    <section class="view" id="view-work" role="tabpanel">
+      <div class="card">
+        <div class="pillrow"><span class="pill">📋 작업 스케줄</span><span class="date">정기 · 예약</span></div>
+        <h2 class="lead">오늘 4건 완료, 다음은 내일 아침</h2>
+        <p class="desc">매일 도는 작업과 날짜가 정해진 일정을 한곳에 모았어요. 끝난 건 초록, 기다리는 건 회색이에요.</p>
+        <div class="chips"><span class="chip">✅ 오늘 4건 완료</span><span class="chip">⏳ 대기 5건</span></div>
+      </div>
+
+      <div class="group">
+        <h4>오늘 · 11-28 (토)</h4>
+        <div class="item"><span class="time">06:10</span><div class="body"><b>아침 채팅 브리핑</b><span>오늘 일정·작업 결과 전달</span></div><span class="st done">완료</span></div>
+        <div class="item"><span class="time">11:30</span><div class="body"><b>공공기관 설문 응모</b><span>오늘 8건 · 누적 80건 돌파</span></div><span class="st done">완료</span></div>
+        <div class="item"><span class="time">15:00</span><div class="body"><b>티스토리 3편 적립</b><span>공개 2편 · 임시저장 9편 대기</span></div><span class="st done">완료</span></div>
+        <div class="item"><span class="time">밤</span><div class="body"><b>네이버쇼핑 리뷰 정리</b><span>68건 등록 · +7,780원 적립</span></div><span class="st done">완료</span></div>
+      </div>
+
+      <div class="group">
+        <h4>내일 · 11-29 (일)</h4>
+        <div class="item"><span class="time">06:10</span><div class="body"><b>아침 채팅 브리핑</b><span>빙판길 주의 알림 포함</span></div><span class="st soon">예약</span></div>
+        <div class="item"><span class="time">11:30</span><div class="body"><b>공공기관 설문 응모</b><span>하루 최대치까지</span></div><span class="st soon">예약</span></div>
+        <div class="item"><span class="time">15:00</span><div class="body"><b>티스토리 3편 적립</b><span>임시저장 12편으로 늘리기</span></div><span class="st soon">예약</span></div>
+      </div>
+
+      <div class="group">
+        <h4>이번 주</h4>
+        <div class="item"><span class="time">11-30</span><div class="body"><b>가랑드파이 8구 7박스</b><span>준비 · 포장 체크</span></div><span class="st wait">준비</span></div>
+        <div class="item"><span class="time">12-01</span><div class="body"><b>미리캔버스 심사 결과</b><span>10:00 · 20종 결과 확인</span></div><span class="st wait">확인</span></div>
+        <div class="item"><span class="time">12-02</span><div class="body"><b>삼기 케이크체험</b><span>오후 · 아이들 일정</span></div><span class="st soon">일정</span></div>
+        <div class="item"><span class="time">12-04</span><div class="body"><b>광주 병원</b><span>12:00 예약</span></div><span class="st soon">예약</span></div>
+      </div>
+
+      <div class="group">
+        <h4>기다리는 중</h4>
+        <div class="item"><span class="time">결과</span><div class="body"><b>네이버 무료체험 7건</b><span>당첨 발표 대기</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">결과</span><div class="body"><b>리뷰노트 6건</b><span>선정 결과 대기</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">12월</span><div class="body"><b>공모전 2건</b><span>한전KPS · 신월곡1구역 발표</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">배송</span><div class="body"><b>316 패티몰드</b><span>배송중 · 도착하면 사진부터</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">12-01</span><div class="body"><b>미리캔버스 20종</b><span>심사 대기 20/20</span></div><span class="st soon">대기</span></div>
+      </div>
+    </section>
+
+    <!-- ======== 4. 비서현황 ======== -->
+    <section class="view" id="view-status" role="tabpanel">
+      <div class="card">
+        <div class="pillrow"><span class="pill">📊 오늘의 숫자</span><span class="date">11-28 23:40 기준</span></div>
+        <h2 class="lead">오늘 이만큼 했어요</h2>
+        <p class="desc">안다님이 확인만 하면 되는 숫자들이에요. 내일 아침 브리핑에서 또 업데이트할게요.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat hi"><div class="k">네이버쇼핑 적립</div><div class="v">+7,780<small>원</small></div><div class="d">잔액 14,251원 · 예정 588원</div></div>
+        <div class="stat"><div class="k">공공기관 설문</div><div class="v">80<small>건</small></div><div class="d">오늘 +8건 · 누적</div></div>
+        <div class="stat"><div class="k">오늘 정리한 리뷰</div><div class="v">68<small>건</small></div><div class="d">한달 33 · 구매확정 3 · 일반 32</div></div>
+        <div class="stat"><div class="k">미리캔버스 심사</div><div class="v">20<small>종</small></div><div class="d">20/20 · 12-01 결과</div></div>
+        <div class="stat"><div class="k">쿠팡체험단</div><div class="v">47<small>건</small></div><div class="d">692만 원 상당 누적</div></div>
+        <div class="stat"><div class="k">티스토리</div><div class="v">11<small>편</small></div><div class="d">공개 2 · 임시저장 9</div></div>
+      </div>
+
+      <div class="card" style="margin-top:11px">
+        <div class="pillrow"><span class="pill">🟢 파트 가동 상태</span><span class="date">5 / 5 정상</span></div>
+        <div style="margin-top:8px">
+          <div class="partrow"><span class="dot"></span><span class="n">✍️ 블로그·티스토리</span><span class="s">오늘 발행 완료 · 색인 2편</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🎁 설문·체험단</span><span class="s">80건 · 결과 대기 13건</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🎨 미리캔버스·공모전</span><span class="s">심사 대기 · 공모전 2건</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🛍️ 쇼핑·리뷰</span><span class="s">68건 정리 · 작성 가능 0건</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">📅 가족·일정</span><span class="s">11-30 · 12-02 · 12-04</span></div>
+        </div>
+      </div>
+      <div class="footnote">숫자는 오늘 얀이 확인한 기록 기준이에요</div>
+    </section>
+
+    <!-- ======== 5. 메모 ======== -->
+    <section class="view" id="view-memo" role="tabpanel">
+      <div class="card">
+        <div class="pillrow"><span class="pill">📝 안다님 메모</span><span class="date" id="memoCount">0 / 0 완료</span></div>
+        <h2 class="lead">잊지 않게 여기 적어둘게요</h2>
+        <p class="desc">체크하면 완료, ✕ 를 누르면 지워져요. 이 기기 브라우저에만 저장돼요.</p>
+        <div class="memo-add">
+          <input id="memoInput" type="text" placeholder="메모를 적고 + 를 눌러요" aria-label="새 메모" maxlength="120">
+          <button id="memoAdd" type="button">추가</button>
+        </div>
+      </div>
+      <div id="memoList" style="margin-top:12px"></div>
+      <div class="footnote">저장 위치: 이 브라우저 localStorage</div>
+    </section>
+  </main>
+  <footer class="appfoot">👑 <b>안다 비서실</b> · 11-28 기준<br>얀이 매일 아침 6:10에 업데이트해요</footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"><i></i></div>
+  <div id="sheetBody"></div>
+  <button class="cta" id="sheetClose">닫기</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- tabs ---------------- */
+  $$('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.tab').forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('.view').forEach(function (v) {
+        v.classList.toggle('active', v.id === 'view-' + t.dataset.view);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ---------------- motion toggle ---------------- */
+  var phone = $('#phone'), motionBtn = $('#motionBtn'), motionState = $('#motionState');
+  var MOTION_KEY = 'anda-office-motion';
+  function setMotion(on) {
+    phone.classList.toggle('no-motion', !on);
+    motionBtn.classList.toggle('on', on);
+    motionBtn.classList.toggle('off', !on);
+    motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    motionState.textContent = on ? 'ON' : 'OFF';
+    try { localStorage.setItem(MOTION_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  var motionOn = true;
+  try { var saved = localStorage.getItem(MOTION_KEY); if (saved === '0') motionOn = false; } catch (e) {}
+  setMotion(motionOn);
+  motionBtn.addEventListener('click', function () { setMotion(phone.classList.contains('no-motion')); });
+
+  /* ---------------- part data ---------------- */
+  var PARTS = {
+    chief: {
+      emoji: '🎯', name: '지휘실 · 얀', meta: '👑 안다 비서실 본부 · 오늘 총괄',
+      intro: '오늘 다섯 파트 모두 정상 가동이에요. 막힌 곳 없이 돌아갔고, 내일 할 일까지 줄 세워뒀어요.',
+      rows: [
+        ['✍️', '블로그·티스토리', 'eliadenu 오늘 발행 완료, 색인 2편 확인 · 티스토리 2편 공개, 9편 임시저장'],
+        ['🎁', '설문·체험단', '공공기관 설문 누적 80건 · 중소기업실태 CU 기프티콘 첫 당첨'],
+        ['🎨', '미리캔버스·공모전', '20종 심사 대기 20/20 · 12-01 10:00 결과 확인'],
+        ['🛍️', '쇼핑·리뷰', '68건 정리하고 +7,780원 적립 · 작성 가능 0건'],
+        ['📅', '가족·일정', '11-30 가랑드파이 · 12-02 케이크체험 · 12-04 병원']
+      ],
+      note: '오늘은 제가 알아서 줄 맞춰놨어요. 안다님은 확인만 해주세요. 내일도 이대로 갑니다 🐰'
+    },
+    meeting: {
+      emoji: '🏛️', name: '대회의실', meta: '오늘의 결정 · 11-28',
+      intro: '오늘 정한 것만 모았어요. 이미 하던 규칙에서 벗어난 건 없어요.',
+      rows: [
+        ['📌', '티스토리 적립은 계속', '매일 15:00에 3편씩. 한도까지 그대로 갑니다'],
+        ['📌', '쇼핑 리뷰는 잠시 대기', '작성 가능 0건 — 새 구매확정이 생기는 대로 바로 착수'],
+        ['📌', '미리캔버스 추가 제출 없음', '20/20 한도가 찼으니 12-01 심사 결과까지 기다려요'],
+        ['📌', '오늘 발행은 여기까지', 'eliadenu 발행 완료. 밤에는 리뷰 정리에 집중했어요']
+      ],
+      note: '오늘 결정은 전부 “무리하지 않고 꾸준히” 쪽이에요. 안다님 페이스가 제일 빨라요! 🐰'
+    },
+    blog: {
+      emoji: '✍️', name: '블로그 · 티스토리', meta: '파트 1 · 오늘 발행 완료',
+      intro: 'eliadenu와 티스토리, 두 곳 다 오늘 몫은 끝났어요.',
+      rows: [
+        ['✅', 'eliadenu 발행', '《패션:스위트》 서평 · 메가바스켓 · 쿠팡체험단 총정리 — 발행 완료'],
+        ['🔎', '색인 확인', '2편 네이버 색인 확인 완료'],
+        ['🖋️', '티스토리', '공개 2편 · 임시저장 9편 대기'],
+        ['⏰', '적립 리듬', '매일 15:00 3편씩 임시저장 → 안다님 확인 후 발행'],
+        ['💬', '말투 기준', '정보성·후기는 like_a_bee 말투, 서평은 서평 말투로']
+      ],
+      note: '임시저장 9편은 안다님이 시간 될 때 한 번에 훑어보시면 돼요. 제가 목록 순서대로 정리해둘게요.'
+    },
+    survey: {
+      emoji: '🎁', name: '설문 · 체험단', meta: '파트 2 · 80건 돌파',
+      intro: '오늘 8건 더해서 누적 80건을 넘었어요. 그리고 첫 기프티콘 당첨이 나왔어요!',
+      rows: [
+        ['📊', '공공기관 설문', '누적 80건 달성 · 오늘 8건 추가'],
+        ['🎉', '중소기업실태조사', 'CU 기프티콘 첫 당첨 — 안다님 손으로 받으실 거예요'],
+        ['⏳', '네이버 무료체험', '7건 결과 대기'],
+        ['⏳', '리뷰노트', '6건 결과 대기'],
+        ['📌', '원칙 그대로', '선결제·페이백 없이 0원 무료체험만 응모']
+      ],
+      note: '기프티콘 당첨 축하드려요! 결과 대기 13건은 발표 나오는 대로 아침 브리핑에 올릴게요.'
+    },
+    canvas: {
+      emoji: '🎨', name: '미리캔버스 · 공모전', meta: '파트 3 · 심사 대기',
+      intro: '낼 수 있는 건 다 냈어요. 이제 결과를 기다리는 단계예요.',
+      rows: [
+        ['🖼️', '미리캔버스 anda6', '20종 심사 대기 20/20 — 한도 마감'],
+        ['📅', '결과 확인', '12-01 10:00 예정'],
+        ['🏆', '공모전 2건 접수', '한전KPS · 신월곡1구역 — 12월 발표'],
+        ['🧾', '다음 수익 루트', '결과 나오면 애드포스트·티스토리 승인 상태도 같이 점검']
+      ],
+      note: '12-01 오전 10시에 제가 먼저 들어가서 결과 확인하고 바로 알려드릴게요.'
+    },
+    shopping: {
+      emoji: '🛍️', name: '쇼핑 · 리뷰', meta: '파트 4 · 오늘 대청소',
+      intro: 'like_a_bee에 쌓여 있던 리뷰를 오늘 밤에 싹 정리했어요.',
+      rows: [
+        ['🧾', '한달사용리뷰', '33건 등록'],
+        ['📦', '구매확정', '3건'],
+        ['✍️', '일반리뷰', '32건'],
+        ['💰', '적립', '+7,780원 즉시 적립 · 잔액 14,251원 · 예정 588원'],
+        ['📭', '작성 가능', '0건 — 316 패티몰드 배송중']
+      ],
+      note: '오늘 68건으로 밀린 걸 다 털었어요. 이제 새 구매확정이 생길 때만 움직이면 됩니다.'
+    },
+    family: {
+      emoji: '📅', name: '가족 · 일정', meta: '파트 5 · 이번 주',
+      intro: '이번 주 가족 일정이에요. 아이들 학교·병원까지 챙겨뒀어요.',
+      rows: [
+        ['🌨️', '11-29 (일)', '곡성 빙판길 주의 — 아침에 미끄럼 조심'],
+        ['🥧', '11-30 (월)', '가랑드파이 8구 7박스'],
+        ['🎂', '12-02 (수)', '오후 삼기 케이크체험'],
+        ['🏥', '12-04 (금) 12:00', '광주 병원 예약']
+      ],
+      note: '내일 아침 브리핑에 빙판길 얘기 꼭 넣을게요. 아이들 신발부터 챙기세요!'
+    },
+    lounge: {
+      emoji: '☕', name: '라운지', meta: '잠깐 쉬어가는 자리',
+      intro: '오늘 68건 리뷰에 설문 8건, 발행까지 — 충분히 많이 했어요. 여기서 잠깐 숨 고르고 가요.',
+      rows: [
+        ['🌤️', '내일 날씨', '곡성 빙판길 조심 — 아침 길이 미끄러울 수 있어요'],
+        ['🍵', '쉬어가기', '따뜻한 차 한 잔, 오늘은 일찍 눕기'],
+        ['🐰', '주디 톤 응원', '“안 되는 건 제가 뚫을게요. 안다님은 하던 대로만 하세요!”'],
+        ['🌙', '내일 아침', '06:10 브리핑으로 다시 만나요']
+      ],
+      note: '라운지는 아무것도 안 해도 되는 자리예요. 오늘 몫은 다 끝났어요 ☕'
+    }
+  };
+
+  /* ---------------- sheet ---------------- */
+  var sheet = $('#sheet'), backdrop = $('#backdrop'), body = $('#sheetBody');
+  var lastFocus = null;
+
+  function openPart(key) {
+    var p = PARTS[key];
+    if (!p) return;
+    var rows = p.rows.map(function (r) {
+      return '<div class="row"><div class="ic">' + r[0] + '</div><div class="tx"><b>' +
+        r[1] + '</b>' + r[2] + '</div></div>';
+    }).join('');
+    body.innerHTML =
+      '<div class="sheet-head"><div class="sheet-em">' + p.emoji + '</div>' +
+      '<div><h3 id="sheetTitle">' + p.name + '</h3><div class="meta">' + p.meta + '</div></div>' +
+      '<button class="close" id="sheetX" aria-label="닫기">✕</button></div>' +
+      '<p class="intro">' + p.intro + '</p>' +
+      '<div class="rowlist">' + rows + '</div>' +
+      '<div class="note">얀의 한마디 — ' + p.note + '</div>';
+    sheet.scrollTop = 0;
+    lastFocus = document.activeElement;
+    backdrop.classList.add('open');
+    sheet.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var x = $('#sheetX');
+    if (x) x.addEventListener('click', closeSheet);
+    sheet.setAttribute('tabindex', '-1');
+    setTimeout(function () { sheet.focus({ preventScroll: true }); }, 60);
+  }
+  function closeSheet() {
+    backdrop.classList.remove('open');
+    sheet.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $$('.badge').forEach(function (b) {
+    b.addEventListener('click', function () { openPart(b.dataset.part); });
+  });
+  backdrop.addEventListener('click', closeSheet);
+  $('#sheetClose').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  /* ---------------- memos ---------------- */
+  var MEMO_KEY = 'anda-office-memos-v1';
+  var list = $('#memoList'), input = $('#memoInput'), count = $('#memoCount');
+
+  var PRESET = [
+    { text: '11-30(월) 가랑드파이 8구 7박스 준비', done: false },
+    { text: '12-01(화) 10:00 미리캔버스 20종 심사 결과 확인', done: false },
+    { text: '12-02(수) 오후 삼기 케이크체험', done: false },
+    { text: '12-04(금) 12:00 광주 병원 예약', done: false },
+    { text: '316 패티몰드 배송 확인', done: false },
+    { text: '네이버 무료체험 7건·리뷰노트 6건 결과 오면 알려주기', done: false }
+  ];
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(MEMO_KEY);
+      if (!raw) return PRESET.map(fresh);
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return PRESET.map(fresh);
+      return arr.filter(function (m) { return m && typeof m.text === 'string'; });
+    } catch (e) { return PRESET.map(fresh); }
+  }
+  function fresh(m, i) { return { id: 'p' + i + '-' + Date.now(), text: m.text, done: !!m.done }; }
+  function save() { try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos)); } catch (e) {} }
+
+  var memos = load();
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function render() {
+    var done = memos.filter(function (m) { return m.done; }).length;
+    count.textContent = done + ' / ' + memos.length + ' 완료';
+    if (!memos.length) {
+      list.innerHTML = '<div class="empty">아직 메모가 없어요.<br>위에 적고 <b>추가</b>를 눌러 주세요.</div>';
+      return;
+    }
+    list.innerHTML = memos.map(function (m) {
+      return '<div class="memo' + (m.done ? ' done' : '') + '" data-id="' + m.id + '">' +
+        '<button class="ck" aria-label="완료 표시" aria-pressed="' + (m.done ? 'true' : 'false') + '">' + (m.done ? '✓' : '') + '</button>' +
+        '<div class="txt">' + esc(m.text) + '</div>' +
+        '<button class="del" aria-label="삭제">✕</button></div>';
+    }).join('');
+  }
+
+  list.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.memo') : null;
+    if (!el) return;
+    var id = el.dataset.id;
+    var item = memos.filter(function (m) { return m.id === id; })[0];
+    if (!item) return;
+    if (e.target.classList.contains('ck')) {
+      item.done = !item.done;
+      save(); render();
+    } else if (e.target.classList.contains('del')) {
+      memos = memos.filter(function (m) { return m.id !== id; });
+      save(); render();
+    }
+  });
+
+  function addMemo() {
+    var v = input.value.trim();
+    if (!v) { input.focus(); return; }
+    memos.unshift({ id: 'm' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), text: v, done: false });
+    input.value = '';
+    save(); render();
+  }
+  $('#memoAdd').addEventListener('click', addMemo);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addMemo(); } });
+
+  render();
+
+  /* expose a small hook for screenshots */
+  window.__andaOpen = openPart;
+})();
+</script>
+</body>
+</html>
