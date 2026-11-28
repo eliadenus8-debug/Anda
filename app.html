@@ -87,7 +87,15 @@ p.desc{font-size:12.5px;color:#8B7868;line-height:1.72;margin:0;letter-spacing:-
   border:1px solid #E4D2BF;border-radius:999px;padding:4px 9px;font:inherit;font-size:10.5px;font-weight:800;
   letter-spacing:-.4px;color:#4A3527;white-space:nowrap;box-shadow:0 3px 8px rgba(90,60,40,.16);cursor:pointer;
   transition:transform .16s,box-shadow .16s,background .16s;line-height:1.35}
-.badge>span{display:inline-block;animation:bob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.badge>span{display:inline-block;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d,0s);will-change:transform}
+.badge[data-part="chief"]>span{animation-name:floaty;animation-duration:2.9s}
+.badge[data-part="meeting"]>span{animation-name:hop;animation-duration:3.6s}
+.badge[data-part="blog"]>span{animation-name:floaty;animation-duration:3.4s}
+.badge[data-part="survey"]>span{animation-name:sway;animation-duration:2.8s}
+.badge[data-part="canvas"]>span{animation-name:floaty;animation-duration:3.9s}
+.badge[data-part="shopping"]>span{animation-name:hop;animation-duration:2.6s}
+.badge[data-part="family"]>span{animation-name:sway;animation-duration:3.1s}
+.badge[data-part="lounge"]>span{animation-name:floaty;animation-duration:4.2s}
 .badge:active{transform:translate(-50%,-50%) scale(.93)}
 @media(hover:hover){.badge:hover{background:#fff;box-shadow:0 7px 15px rgba(90,60,40,.24);transform:translate(-50%,-50%) scale(1.07)}}
 .badge[data-part="chief"]{background:linear-gradient(180deg,#FFF7F9,#FFE8EE);border-color:#F3B5C7;color:#8C3B56;
@@ -96,9 +104,12 @@ p.desc{font-size:12.5px;color:#8B7868;line-height:1.72;margin:0;letter-spacing:-
   animation:ring 2.8s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(.97);opacity:.85}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
 .no-motion .badge[data-part="chief"]::after{animation:none;opacity:0}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-.no-motion .badge>span{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-3.4px) rotate(1.4deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(1.6deg) scale(1)}50%{transform:translateY(-4.4px) rotate(-1.8deg) scale(1.04)}}
+@keyframes sway{0%,100%{transform:translateX(-1.6px) rotate(-2.4deg)}50%{transform:translateX(1.6px) rotate(2.4deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-4.6px) scale(1.05)}55%{transform:translateY(-1.4px) scale(.985)}75%{transform:translateY(-3px) scale(1.02)}}
 .no-motion .badge{transition:none}
+.no-motion .badge>span{animation:none}
 .no-motion .badge:hover{transform:translate(-50%,-50%)}
 .mapfoot{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;color:#A8957F;padding:9px 2px 3px;font-weight:700}
 
@@ -244,13 +255,13 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
   .tab{font-size:10px;min-width:56px}.hero h1{font-size:21px}}
 @media(max-width:340px){
   .badge{font-size:8.8px;padding:2.5px 6px}
-  .badge[data-part="meeting"]{--y:45%}
-  .badge[data-part="blog"]{--y:52%}
-  .badge[data-part="survey"]{--y:62%}
-  .badge[data-part="canvas"]{--y:70%}
-  .badge[data-part="shopping"]{--y:75%}
-  .badge[data-part="family"]{--y:82%}
-  .badge[data-part="lounge"]{--y:87%}
+  .badge[data-part="meeting"]{--y:41.5%}
+  .badge[data-part="blog"]{--y:51%}
+  .badge[data-part="survey"]{--y:55%}
+  .badge[data-part="canvas"]{--y:58.2%}
+  .badge[data-part="shopping"]{--y:66.2%}
+  .badge[data-part="family"]{--y:71.8%}
+  .badge[data-part="lounge"]{--y:82.1%}
 }
 @media(min-width:520px){
   .phone{border-radius:28px;box-shadow:0 0 0 1px rgba(122,85,60,.06),0 24px 64px rgba(92,62,40,.16)}
@@ -299,14 +310,14 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       <div class="mapcard">
         <div class="mapwrap">
           <img src="{{IMG}}" alt="안다 비서실 오피스 맵 — 지휘실 흰둥이, 대회의실, 5개 파트 책상(짱구와 친구들), 라운지 짱아" decoding="async">
-          <button class="badge" data-part="chief" style="--x:60%;--y:37%;--d:0s"><span>🎯 지휘실(얀)</span></button>
-          <button class="badge" data-part="meeting" style="--x:16%;--y:47%;--d:.5s"><span>🏛️ 대회의실</span></button>
-          <button class="badge" data-part="blog" style="--x:29%;--y:54%;--d:1s"><span>✍️ 블로그·티스토리</span></button>
-          <button class="badge" data-part="survey" style="--x:57%;--y:60%;--d:1.4s"><span>🎁 설문·체험단</span></button>
-          <button class="badge" data-part="canvas" style="--x:69%;--y:68%;--d:.3s"><span>🎨 미리캔버스·공모전</span></button>
-          <button class="badge" data-part="shopping" style="--x:29%;--y:72%;--d:1.8s"><span>🛍️ 쇼핑·리뷰</span></button>
-          <button class="badge" data-part="family" style="--x:47%;--y:79%;--d:.8s"><span>📅 가족·일정</span></button>
-          <button class="badge" data-part="lounge" style="--x:74%;--y:84%;--d:2.2s"><span>☕ 라운지</span></button>
+          <button class="badge" data-part="chief" style="--x:59.4%;--y:34.3%;--d:0s"><span>🎯 지휘실(얀)</span></button>
+          <button class="badge" data-part="meeting" style="--x:19.9%;--y:41.5%;--d:.5s"><span>🏛️ 대회의실</span></button>
+          <button class="badge" data-part="blog" style="--x:34.3%;--y:51%;--d:1s"><span>✍️ 블로그·티스토리</span></button>
+          <button class="badge" data-part="survey" style="--x:55%;--y:55%;--d:1.4s"><span>🎁 설문·체험단</span></button>
+          <button class="badge" data-part="canvas" style="--x:68.6%;--y:58.2%;--d:.3s"><span>🎨 미리캔버스·공모전</span></button>
+          <button class="badge" data-part="shopping" style="--x:27.9%;--y:66.2%;--d:1.8s"><span>🛍️ 쇼핑·리뷰</span></button>
+          <button class="badge" data-part="family" style="--x:44.7%;--y:71.8%;--d:.8s"><span>📅 가족·일정</span></button>
+          <button class="badge" data-part="lounge" style="--x:71.8%;--y:82.1%;--d:2.2s"><span>☕ 라운지</span></button>
         </div>
         <div class="mapfoot">👆 배지를 탭하면 오늘 기준 현황이 열려요</div>
       </div>
