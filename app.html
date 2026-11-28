@@ -835,6 +835,7 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
     evDate.value = today.getFullYear() + '-' + pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
   }
   renderMyEvents();
+  window.__andaGcal = gcalUrl;
 
   /* ---------------- sheet ---------------- */
   var sheet = $('#sheet'), backdrop = $('#backdrop'), body = $('#sheetBody');
