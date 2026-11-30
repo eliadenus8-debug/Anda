@@ -251,9 +251,51 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:85}
 .badge:focus{outline:none}
 .badge:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
 button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
-@media(max-width:430px){.badge{font-size:10.2px;padding:3.8px 8px}}
+
+/* ---------- prize calendar ---------- */
+.calwrap{margin-top:11px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calmonth{font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+.calmonth small{display:block;font-size:10px;color:#A8957F;font-weight:800;letter-spacing:-.15px;margin-top:2px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.caldow{font-size:9.5px;font-weight:800;color:#AE9C8B;text-align:center;padding-bottom:2px}
+.caldow.sun{color:#D9738F}
+.caldow.sat{color:#6A93C4}
+.cell{position:relative;border:1px solid #F2E9DD;background:#FFFDFB;border-radius:11px;min-height:45px;padding:4px 2px 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font:inherit;cursor:pointer;
+  transition:transform .14s,box-shadow .16s,border-color .16s,background .16s}
+.cell .n{font-size:10.5px;font-weight:800;color:#7A6656;line-height:1.15;padding:0 3px;border-radius:6px}
+.cell.out{background:#FBF8F3;border-color:#F5EEE4;cursor:default}
+.cell.out .n{color:#CFC2B3}
+.cell.has{border-color:#EADBC8;background:linear-gradient(180deg,#FFFBF4,#FFF1E0)}
+.cell.has .n{color:#8C5D3E}
+.cell.has:active{transform:scale(.94)}
+.cell .cnt{font-size:9px;font-weight:900;color:#fff;background:linear-gradient(160deg,#A97750,#8C5D3E);border-radius:999px;
+  padding:0 5px;line-height:1.55;min-width:16px;text-align:center}
+.cell .yts{position:absolute;right:2px;top:2px;font-size:8px;line-height:1}
+.cell.today{border-color:#E790AC;box-shadow:0 0 0 1.6px #E790AC inset,0 5px 12px rgba(219,116,148,.2)}
+.cell.today .n{background:linear-gradient(160deg,#F6BCCD,#EE9CB6);color:#6E2743;font-weight:900;padding:0 5px}
+.cell.sel{border-color:#8C5D3E;box-shadow:0 0 0 2px rgba(140,93,62,.34)}
+.calhint{margin-top:10px;font-size:10.5px;color:#A8957F;font-weight:800;text-align:center;letter-spacing:-.15px}
+.callegend{display:flex;justify-content:center;gap:12px;margin-top:5px;font-size:9.5px;color:#B3A291;font-weight:800}
+.seclabel{margin:13px 2px 0;font-size:10.5px;font-weight:900;color:#A9855F;letter-spacing:-.1px}
+.dsec{margin-top:11px;background:var(--card);border:1px solid #F2E9DD;border-radius:22px;box-shadow:0 8px 22px rgba(110,74,50,.07);overflow:hidden}
+.dsec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;color:#3B2C23;letter-spacing:-.35px}
+.dsec>summary::-webkit-details-marker{display:none}
+.dsec>summary .dk{margin-left:auto;font-size:10.5px;font-weight:900;color:#B4763A;background:#FFF4E6;border:1px solid #F0D9BE;
+  border-radius:999px;padding:3px 9px;white-space:nowrap}
+.dsec>summary .arw{font-size:9px;color:#B3A291;font-weight:900;transition:transform .2s}
+.dsec[open]>summary .arw{transform:rotate(180deg)}
+.dsec .dbody{padding:0 14px 14px}
+.pz{font-size:10.5px;color:#9A8778;font-weight:700;letter-spacing:-.1px}
+.row .tx b .tag{margin-left:5px}
+.dsec .note{margin-top:12px}
+@media(max-width:430px){.badge{font-size:10.2px;padding:3.8px 8px}
+  .tabs{gap:5px;padding:4px 12px 12px}.tab{font-size:9.6px;min-width:46px;padding:8px 2px 7px;letter-spacing:-.6px}.tab .em{font-size:15px}}
 @media(max-width:380px){.badge{font-size:9.4px;padding:3.2px 7px;letter-spacing:-.5px}
-  .tab{font-size:10px;min-width:56px}.hero h1{font-size:21px}}
+  .tab{font-size:9.2px;min-width:42px}.hero h1{font-size:21px}
+  .cell{min-height:42px}.cell .n{font-size:10px}.caldow{font-size:9px}}
 @media(max-width:340px){
   .badge{font-size:8.4px;padding:2.4px 5.5px}
   .badge[data-part="meeting"]{--y:41.5%}
@@ -288,6 +330,7 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       <button class="tab" role="tab" aria-selected="false" data-view="work"><span class="em">📋</span>작업실</button>
       <button class="tab" role="tab" aria-selected="false" data-view="status"><span class="em">📊</span>비서현황</button>
       <button class="tab" role="tab" aria-selected="false" data-view="memo"><span class="em">📝</span>메모</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="prize"><span class="em">📅</span>경품 달력</button>
     </nav>
   </div>
 
@@ -297,7 +340,7 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       <div class="card">
         <div class="pillrow">
           <span class="pill">👑 안다 비서실 본부</span>
-          <span class="date">11-29 (일) 기준</span>
+          <span class="date">12-01 (화) 기준</span>
         </div>
         <h2 class="lead">안다님, 5개 파트가 대기 중이에요</h2>
         <p class="desc">방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
@@ -381,9 +424,9 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
     <section class="view" id="view-work" role="tabpanel">
       <div class="card">
         <div class="pillrow"><span class="pill">📋 작업 스케줄</span><span class="date">정기 · 예약</span></div>
-        <h2 class="lead">일요일 06:10 아침 브리핑 완료, 오늘 스케줄 대기 중</h2>
+        <h2 class="lead">월요일 06:10 아침 브리핑 완료, 오늘 스케줄 대기 중</h2>
         <p class="desc">매일 도는 작업과 날짜가 정해진 일정을 한곳에 모았어요. 끝난 건 초록, 기다리는 건 회색이에요.</p>
-        <div class="chips"><span class="chip">✅ 06:10 브리핑 완료</span><span class="chip">⏳ 오늘 예약 5건</span></div>
+        <div class="chips"><span class="chip">✅ 06:10 브리핑 완료</span><span class="chip">⏳ 오늘 예정 6건</span></div>
       </div>
 
       <!-- ⚡ 얀에게 시키기 -->
@@ -424,58 +467,57 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       </div>
 
       <div class="group">
-        <h4>오늘 · 11-29 (일)</h4>
-        <div class="item"><span class="time">06:10</span><div class="body"><b>아침 채팅 브리핑</b><span>곡성 빙판길 주의 · 색인 13편 확인</span></div><span class="st done">완료</span></div>
-        <div class="item"><span class="time">09:00</span><div class="body"><b>네이버 블로그 3편 임시저장</b><span>관심 키워드 · 삼기초 후기 말투</span></div><span class="st soon">예약</span></div>
-        <div class="item"><span class="time">09:30</span><div class="body"><b>경품·설문 당첨 발표 확인</b><span>진행 중인 응모 건 전수 체크</span></div><span class="st soon">예약</span></div>
+        <h4>오늘 · 12-01 (화)</h4>
+        <div class="item"><span class="time">06:10</span><div class="body"><b>아침 채팅 브리핑</b><span>색인 17편(7연속) · 12-07 미팅 신규</span></div><span class="st done">완료</span></div>
+        <div class="item"><span class="time">09:30</span><div class="body"><b>경품·설문 당첨 발표 확인</b><span>오늘 발표 3건 포함 전수 체크</span></div><span class="st soon">예약</span></div>
+        <div class="item"><span class="time">10:00</span><div class="body"><b>애드포스트 재신청</b><span>eliadenu 미디어 검수 등록</span></div><span class="st wait">예약</span></div>
         <div class="item"><span class="time">11:30</span><div class="body"><b>웹·공공기관 설문 (1차)</b><span>11:30 · 16:30 · 21:00 하루 3회</span></div><span class="st soon">예약</span></div>
-        <div class="item"><span class="time">30분</span><div class="body"><b>유튜브 댓글 경품 응모</b><span>구글 계정 로그인 확인 후 가동</span></div><span class="st wait">대기</span></div>
       </div>
 
       <div class="group">
         <h4>이번 주</h4>
-        <div class="item"><span class="time">11-30</span><div class="body"><b>가랑드파이 8구 7박스</b><span>준비 · 픽업 시각 확인</span></div><span class="st wait">준비</span></div>
-        <div class="item"><span class="time">12-01</span><div class="body"><b>미리캔버스 · 애드포스트</b><span>10:00 · 20종 결과 확인 &amp; 재신청</span></div><span class="st wait">확인</span></div>
-        <div class="item"><span class="time">12-02</span><div class="body"><b>삼기 케이크체험</b><span>오후 · 아이들 일정</span></div><span class="st soon">일정</span></div>
+        <div class="item"><span class="time">12-02</span><div class="body"><b>삼기 케이크체험</b><span>오후 · 아이들 일정 (밤 비 60%)</span></div><span class="st soon">일정</span></div>
+        <div class="item"><span class="time">12-04</span><div class="body"><b>미리캔버스 2차 결과 확인</b><span>10:00 · 크리스마스 유료 요소 20종</span></div><span class="st wait">확인</span></div>
         <div class="item"><span class="time">12-04</span><div class="body"><b>광주 병원</b><span>12:00 예약</span></div><span class="st soon">예약</span></div>
-        <div class="item"><span class="time">12-05</span><div class="body"><b>화순금호리조트 이스포츠행사</b><span>옥과 · 토요일 일정</span></div><span class="st soon">일정</span></div>
+        <div class="item"><span class="time">12-05</span><div class="body"><b>화순금호리조트 이스포츠행사</b><span>옥과 · 토요일 일정 (비 80%)</span></div><span class="st soon">일정</span></div>
+        <div class="item"><span class="time">12-07</span><div class="body"><b>인구정책과+탑차 미팅</b><span>오후 2시 · 어제 새로 등록</span></div><span class="st soon">일정</span></div>
       </div>
 
       <div class="group">
         <h4>기다리는 중</h4>
-        <div class="item"><span class="time">결과</span><div class="body"><b>네이버 무료체험 7건</b><span>당첨 발표 대기</span></div><span class="st soon">대기</span></div>
-        <div class="item"><span class="time">결과</span><div class="body"><b>리뷰노트 6건</b><span>선정 결과 대기</span></div><span class="st soon">대기</span></div>
-        <div class="item"><span class="time">12월</span><div class="body"><b>공모전 2건</b><span>한전KPS · 신월곡1구역 발표</span></div><span class="st soon">대기</span></div>
-        <div class="item"><span class="time">배송</span><div class="body"><b>316 패티몰드</b><span>배송중 · 도착하면 사진부터</span></div><span class="st soon">대기</span></div>
-        <div class="item"><span class="time">12-01</span><div class="body"><b>미리캔버스 20종</b><span>심사 대기 20/20</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">배송</span><div class="body"><b>가랑드 재료 발주 3건</b><span>버터·휘핑크림·얼그레이 (오늘 곡성 배송)</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">12-04</span><div class="body"><b>미리캔버스 2차 20종</b><span>심사 대기 20/20 (1차 20종 전원 승인)</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">12월</span><div class="body"><b>공모전 3건 접수 완료</b><span>신안 회신 감시 · 밀양(12-18) · 단종(12-24)</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">결과</span><div class="body"><b>네이버 무료체험 7건 · 리뷰노트 6건</b><span>닥터펩티 12-02 발표 예정</span></div><span class="st soon">대기</span></div>
+        <div class="item"><span class="time">12-10</span><div class="body"><b>청주 지방시대 엑스포</b><span>12-10~12 청주 오스코 준비</span></div><span class="st soon">예정</span></div>
       </div>
     </section>
 
     <!-- ======== 4. 비서현황 ======== -->
     <section class="view" id="view-status" role="tabpanel">
       <div class="card">
-        <div class="pillrow"><span class="pill">📊 오늘의 숫자</span><span class="date">11-29 06:10 기준</span></div>
-        <h2 class="lead">일요일 아침 현황이에요</h2>
-        <p class="desc">오늘 새벽 기준 최신 숫자예요. eliadenu 최신 글까지 바로 색인되고 있어요.</p>
+        <div class="pillrow"><span class="pill">📊 오늘의 숫자</span><span class="date">12-01 06:10 기준</span></div>
+        <h2 class="lead">화요일 아침 현황이에요</h2>
+        <p class="desc">오늘 새벽 기준 최신 숫자예요. 어제 올린 자동차세·K-푸드까지 7연속 바로 색인됐어요.</p>
       </div>
 
       <div class="stats">
-        <div class="stat hi"><div class="k">네이버 블로그</div><div class="v">19<small>편</small></div><div class="d">검색 노출 13편 · 최신 3연속 색인</div></div>
-        <div class="stat"><div class="k">공공기관 설문</div><div class="v">80<small>건</small></div><div class="d">오늘 3회(11:30·16:30·21:00)</div></div>
+        <div class="stat hi"><div class="k">네이버 블로그</div><div class="v">23<small>편</small></div><div class="d">검색 노출 17편 · 7연속 직후 색인</div></div>
+        <div class="stat"><div class="k">공공기관 설문</div><div class="v">110<small>건</small></div><div class="d">오늘 발표 3건 · 하루 3회 응모</div></div>
         <div class="stat"><div class="k">네이버페이 잔액</div><div class="v">14,251<small>원</small></div><div class="d">적립 예정 588원 · 작성 가능 0건</div></div>
-        <div class="stat"><div class="k">미리캔버스 심사</div><div class="v">20<small>종</small></div><div class="d">20/20 · 12-01 결과</div></div>
-        <div class="stat"><div class="k">쿠팡체험단</div><div class="v">47<small>건</small></div><div class="d">692만 원 상당 누적</div></div>
+        <div class="stat"><div class="k">미리캔버스 2차</div><div class="v">20<small>종</small></div><div class="d">1차 전원 승인 · 2차 12-04 확인</div></div>
+        <div class="stat"><div class="k">공모전 접수</div><div class="v">3<small>건</small></div><div class="d">밀양·단종·신안 접수 완료</div></div>
         <div class="stat"><div class="k">티스토리</div><div class="v">11<small>편</small></div><div class="d">공개 3 · 임시저장 8 (일시정지)</div></div>
       </div>
 
       <div class="card" style="margin-top:11px">
         <div class="pillrow"><span class="pill">🟢 파트 가동 상태</span><span class="date">5 / 5 정상</span></div>
         <div style="margin-top:8px">
-          <div class="partrow"><span class="dot"></span><span class="n">✍️ 블로그·티스토리</span><span class="s">09:00 네이버 3편 적립 대기</span></div>
-          <div class="partrow"><span class="dot"></span><span class="n">🎁 설문·체험단</span><span class="s">80건 · 가전·1만↑ 기준 적용</span></div>
-          <div class="partrow"><span class="dot"></span><span class="n">🎨 미리캔버스·공모전</span><span class="s">심사 대기 · 공모전 2건</span></div>
-          <div class="partrow"><span class="dot"></span><span class="n">🛍️ 쇼핑·리뷰</span><span class="s">작성 가능 0건 · 패티몰드 대기</span></div>
-          <div class="partrow"><span class="dot"></span><span class="n">📅 가족·일정</span><span class="s">오늘 0건 · 빙판길 주의</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">✍️ 블로그·티스토리</span><span class="s">색인 17편 · 매일 3편은 보류 중</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🎁 설문·체험단</span><span class="s">110건 · 09:30 발표 전수 확인</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🎨 미리캔버스·공모전</span><span class="s">10:00 애드포스트 · 공모전 3건 대기</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">🛍️ 쇼핑·리뷰</span><span class="s">가랑드 재료 3건 오늘 배송 예정</span></div>
+          <div class="partrow"><span class="dot"></span><span class="n">📅 가족·일정</span><span class="s">오늘 일정 없음 · 12-07 미팅 추가</span></div>
         </div>
       </div>
       <div class="footnote">숫자는 오늘 아침 06:10 얀이 확인한 기록 기준이에요</div>
@@ -495,8 +537,59 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
       <div id="memoList" style="margin-top:12px"></div>
       <div class="footnote">저장 위치: 이 브라우저 localStorage</div>
     </section>
+
+    <!-- ======== 6. 경품 달력 ======== -->
+    <!-- 데이터 원본: scheduled-actions/🎁-공공기관-기프티콘-설문-자동-응모/notes.md (제출 완료 건만 · 제외·보류·미당첨 제외)
+         + scheduled-actions/📺-유튜브-댓글-경품-자동-응모/notes.md (정상 노출 9건만)
+         갱신은 아래 스크립트의 SURVEY_DEC / YT_DEC / SOON / TBD / NOV_PENDING / NOV_MISSED 배열만 고치면 달력 숫자가 따라옴 -->
+    <section class="view" id="view-prize" role="tabpanel">
+      <div class="card">
+        <div class="pillrow"><span class="pill">📅 12월 경품 달력</span><span class="date">12-01 (화) 기준</span></div>
+        <h2 class="lead">12월에 <b id="decCount">0</b>건이 발표를 기다려요</h2>
+        <p class="desc">공공기관 설문 <b>110건</b> + 유튜브 경품 <b>9건</b> 중 발표일이 잡힌 건부터 달력에 담았어요. 날짜를 누르면 그날 나오는 기관·경품·인원이 열려요.</p>
+        <div class="chips">
+          <span class="chip">🎁 설문 110건</span>
+          <span class="chip">📺 유튜브 9건</span>
+          <span class="chip">⏰ 매일 09:30 자동 확인</span>
+        </div>
+      </div>
+
+      <div class="card calwrap">
+        <div class="calhead">
+          <div class="calmonth">2026년 12월<small>발표일이 잡힌 <b id="decCount2">0</b>개 · 날짜별로 모았어요</small></div>
+          <span class="pill">🗓 11/29 ~ 1/2</span>
+        </div>
+        <div class="calgrid" id="calGrid" aria-label="2026년 12월 경품 발표 달력"></div>
+        <div class="calhint" id="calHint">날짜를 누르면 상세가 열려요</div>
+        <div class="callegend"><span>🟤 설문</span><span>📺 유튜브</span><span style="color:#D9738F">● 오늘(12/01)</span></div>
+      </div>
+
+      <details class="dsec" open>
+        <summary>🗓 주간·월중 예정 <span class="dk" id="cntSoon">0건</span><span class="arw">▾</span></summary>
+        <div class="dbody"><div class="rowlist" id="soonList"></div></div>
+      </details>
+
+      <details class="dsec">
+        <summary>⏳ 발표일 미정 · 개별 연락 대기 <span class="dk" id="cntTbd">0건</span><span class="arw">▾</span></summary>
+        <div class="dbody">
+          <div class="rowlist" id="tbdList"></div>
+          <div class="note">공고에 날짜가 없거나 명단 없이 문자·메일로만 오는 건이에요. 09:30 확인에서 계속 지켜보고, 날짜가 잡히면 달력에 올릴게요. 🐰</div>
+        </div>
+      </details>
+
+      <details class="dsec">
+        <summary>📋 11월 발표 마무리 <span class="dk">미게시 16 · 미당첨 7</span><span class="arw">▾</span></summary>
+        <div class="dbody">
+          <div class="seclabel">아직 명단이 안 올라온 16건</div>
+          <div class="rowlist" id="novPending"></div>
+          <div class="seclabel">명단 대조해서 미당첨 확정된 7건</div>
+          <div class="rowlist" id="novMissed"></div>
+        </div>
+      </details>
+      <div class="footnote">발표일은 각 기관 공지 기준 · 명단이 늦게 올라오면 다음 날 09:30에 다시 확인해요</div>
+    </section>
   </main>
-  <footer class="appfoot">👑 <b>안다 비서실</b> · 11-29 기준<br>얀이 매일 아침 6:10에 업데이트해요</footer>
+  <footer class="appfoot">👑 <b>안다 비서실</b> · 12-01 기준<br>얀이 매일 아침 6:10에 업데이트해요</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -548,93 +641,94 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
   /* ---------------- part data ---------------- */
   var PARTS = {
     chief: {
-      emoji: '🎯', name: '지휘실 · 얀', meta: '👑 안다 비서실 본부 · 11-29 아침 총괄',
-      intro: '좋은 아침! 오늘 일요일 일정은 비어 있고, 09:00 네이버 3편 적립부터 11:30 설문까지 줄 맞춰 뒀어요.',
+      emoji: '🎯', name: '지휘실 · 얀', meta: '👑 안다 비서실 본부 · 12-01 아침 총괄',
+      intro: '좋은 아침! 12월 첫날 화요일은 캘린더 일정이 비어 있어서 여유롭고, 09:30 당첨 확인이랑 10:00 애드포스트 재신청이 순서대로 돌아가요.',
       rows: [
-        ['✍️', '블로그·티스토리', 'eliadenu 쿠팡총정리까지 3연속 색인! 09:00 3편 적립 대기 · 티스토리 공개 3편'],
-        ['🎁', '설문·체험단', '누적 80건 · 오늘부터 가전·1만↑ 기준 하루 3회 · 유튜브 로그인만 남았어요'],
-        ['🎨', '미리캔버스·공모전', '20종 심사 대기 20/20 · 12-01 10:00 결과 확인'],
-        ['🛍️', '쇼핑·리뷰', '작성 가능 0건 · 잔액 14,251원 · 패티몰드 배송 대기'],
-        ['📅', '가족·일정', '오늘 일정 없음 (빙판길 주의) · 11-30 가랑드파이 · 12-02 케이크 · 12-04 병원']
+        ['✍️', '블로그·티스토리', '어제 자동차세·K-푸드까지 7연속 직후 색인! 공개 23편 중 17편 노출'],
+        ['🎁', '설문·체험단', '누적 110건 · 오늘 발표 3건 포함 12월 56건 달력에 정리 완료'],
+        ['🎨', '미리캔버스·공모전', '오늘 10:00 애드포스트 재신청 · 밀양·단종·신안 공모전 3건 접수 완료'],
+        ['🛍️', '쇼핑·리뷰', '어제 가랑드 재료 발주 3건(52만 원대) 오늘 곡성 배송 예정'],
+        ['📅', '가족·일정', '오늘 일정 0건 · 어제 12-07 오후2시 인구정책과+탑차 미팅 추가']
       ],
-      note: '오늘은 일요일이라 일정 없이 여유롭고, 09:00 블로그랑 설문은 제가 알아서 굴릴게요 🐰'
+      note: '12월 첫날 기분 좋게 출발하자! GitHub 설정에서 Anda 저장소만 Private으로 돌려두면 완벽해 🐰'
     },
     meeting: {
-      emoji: '🏛️', name: '대회의실', meta: '오늘의 결정 · 11-29',
-      intro: '어젯밤 새로 정한 루틴들이 오늘부터 본격 가동돼요.',
+      emoji: '🏛️', name: '대회의실', meta: '오늘의 결정 · 12-01',
+      intro: '어제 밤까지 정해진 새 규칙들이 오늘부터 바로 적용돼요.',
       rows: [
-        ['📌', '네이버 매일 09:00 3편', '자극 없는 관심 키워드 · 삼기초 후기 말투 · 대표사진 생성'],
-        ['📌', '티스토리는 잠깐 멈춤', '공개 3편·임시저장 8편 상태에서 적립 일시정지'],
-        ['📌', '경품·설문 고급화', '1순위 가전·IT, 2순위 1만 원↑ 상품권만 하루 3회 응모'],
-        ['📌', '유튜브 경품 대기', '구글 계정 비밀번호 확인되면 30분마다 바로 가동해요']
+        ['📌', '카테고리 머릿글', '앞으로 블로그 포스팅할 때 카테고리별 노트형 인트로 이미지를 맨 위에 삽입'],
+        ['📌', '매일 3편 보류', '09:00 네이버 블로그 관심키워드 3편 임시저장 액션은 일시정지 상태'],
+        ['📌', '비서실 경품 달력', '6번째 탭에 12월 발표 일정 56건 반영 · 매일 09:30 당첨 확인 연동'],
+        ['📌', '메일함 확인 대기', '아시아나 마일리지(12-17) · arasian14(12-30) · CLASS101 결정 대기']
       ],
-      note: '소액은 거르고 알짜만 고르는 방향으로 싹 정리됐어요! 🐰'
+      note: '신안 공모전 회신 메일이나 배송 알림은 내가 계속 지켜보고 있을게! 🐰'
     },
     blog: {
-      emoji: '✍️', name: '블로그 · 티스토리', meta: '파트 1 · 색인 3연속 성공',
-      intro: '어젯밤 올린 쿠팡체험단 47건 글까지 오늘 아침 검색 1번째로 바로 잡혔어요!',
+      emoji: '✍️', name: '블로그 · 티스토리', meta: '파트 1 · 색인 7연속 성공',
+      intro: '어제 발행한 자동차세랑 K-푸드 글까지 반나절 만에 바로 검색 1·2번으로 잡혔어요!',
       rows: [
-        ['🔎', 'eliadenu 색인', '공개 19편 중 검색 노출 13편 (패션스위트·메가바스켓·쿠팡총정리 3연속)'],
-        ['⏰', '매일 09:00 적립', '관심 키워드 3편 임시저장 + 대표사진 생성 + 사진 자리 체크'],
-        ['🖋️', '티스토리', '공개 3편 · 임시저장 8편 대기 (자동 적립 일시정지)'],
-        ['💬', '말투·링크 기준', '새 정보글은 삼기초 후기 해요체 · 하단 사진 링크 방식']
+        ['🔎', 'eliadenu 색인', '공개 23편 중 검색 노출 17편 (최신 7편 연속 직후 색인)'],
+        ['🖼️', '머릿글 이미지 6종', '카테고리별 노트형 인트로 세팅 완료 — 다음 포스팅부터 맨 위에 적용'],
+        ['⏸️', '매일 09:00 적립 보류', '사용자 요청으로 일시정지 (재개 원할 때 바로 다시 켤 수 있음)'],
+        ['🖋️', '티스토리', '공개 3편 · 임시저장 8편 대기 (자동 적립 일시정지)']
       ],
-      note: '09:00에 3편 올라가면 바로 알려드릴게요. 안다님은 사진 넣고 발행만 누르시면 돼요!'
+      note: '오늘 10:00에 eliadenu 기준으로 애드포스트 재신청 바로 확인하고 넣을게요!'
     },
     survey: {
-      emoji: '🎁', name: '설문 · 체험단', meta: '파트 2 · 알짜 기준 가동',
-      intro: '오늘부터 새 기준으로 하루 3번 돌고, 오전 9시 30분엔 당첨 발표도 전수 확인해요.',
+      emoji: '🎁', name: '설문 · 체험단', meta: '파트 2 · 누적 110건',
+      intro: '12월 발표 56건을 경품 달력 탭에 싹 정리해 뒀어요. 오늘은 3건 발표 날!',
       rows: [
-        ['📊', '공공기관 설문', '누적 80건 달성 · 오늘 마감 2건은 이미 어제 제출 완료'],
-        ['🏆', '당첨 확인', '매일 09:30 전수 체크 (가장 빠른 발표는 내일 11-30부터)'],
-        ['📺', '유튜브 경품', '구글 로그인 확인 기다리는 중 (확인되면 30분마다 응모)'],
-        ['⏳', '체험단 결과 대기', '네이버 무료체험 7건 · 리뷰노트 6건 (발표 11/24~12/02)']
+        ['📊', '공공기관 설문', '누적 110건 · 11:30 · 16:30 · 21:00 하루 3회 응모'],
+        ['🏆', '오늘 발표 3건', '농식품정보누리 · 포천웹툰 퀴즈 · 괴산 장애인고용 퀴즈 (09:30 확인)'],
+        ['📺', '유튜브 경품', '기존 정상 응모 9건만 발표 확인 (자동 응모는 일시정지)'],
+        ['⏳', '체험단 결과 대기', '네이버 무료체험 7건 · 리뷰노트 6건 (닥터펩티 12-02 발표)']
       ],
-      note: '오늘 마감이던 부천시·가스안전공사는 어제 미리 다 내둬서 안심하셔도 돼요.'
+      note: '09:30에 오늘 발표 3건이랑 어제 놓친 거 없는지 싹 훑어볼게요.'
     },
     canvas: {
-      emoji: '🎨', name: '미리캔버스 · 공모전', meta: '파트 3 · 심사 대기',
-      intro: '낼 수 있는 건 다 냈어요. 이제 결과를 기다리는 단계예요.',
+      emoji: '🎨', name: '미리캔버스 · 공모전', meta: '파트 3 · 공모전 3건 접수',
+      intro: '어제 밀양·단종문화제·신안 3건 접수를 끝냈고, 오늘은 애드포스트 재신청 날이에요.',
       rows: [
-        ['🖼️', '미리캔버스 anda6', '20종 심사 대기 20/20 — 한도 마감'],
-        ['📅', '결과 확인', '12-01 10:00 예정'],
-        ['🏆', '공모전 2건 접수', '한전KPS · 신월곡1구역 — 12월 발표'],
-        ['🧾', '다음 수익 루트', '12-01 10:00 애드포스트 재신청도 같이 진행']
+        ['📢', '10:00 애드포스트', '12월 1일 재신청 및 미디어 검수 등록 예정'],
+        ['🏆', '공모전 3건 완료', '밀양(12-18) · 단종(12-24) · 신안(이메일 발송 완료, 회신 감시)'],
+        ['🎄', '미리캔버스 2차', '크리스마스·연말 유료 요소 20종 심사 대기 (12-04 결과 확인)'],
+        ['💡', '수익화 2번 대기', '디지털 파일 판매(베이커리 세트 vs 육아 계획표) 주제 결정 대기']
       ],
-      note: '12-01 오전 10시에 제가 먼저 들어가서 결과 확인하고 바로 알려드릴게요.'
+      note: '미리캔버스 정산 정보 입력 배너도 시간 될 때 한 번 확인해 봐!'
     },
     shopping: {
-      emoji: '🛍️', name: '쇼핑 · 리뷰', meta: '파트 4 · 대기 0건',
-      intro: '어젯밤 68건 대청소로 작성 가능한 리뷰가 0건이에요.',
+      emoji: '🛍️', name: '쇼핑 · 리뷰', meta: '파트 4 · 재료 배송 대기',
+      intro: '어제 주문한 가랑드 재료 3건이 오늘 곡성 사업장으로 도착할 예정이에요.',
       rows: [
-        ['💰', '네이버페이', '잔액 14,251원 · 적립 예정 588원'],
-        ['📭', '작성 가능 리뷰', '0건 — 316 패티몰드 배송중'],
+        ['📦', '가랑드 발주 3건', '무염버터 2박스+대발이 · 휘핑크림 10개 · 얼그레이 12개 (524,900원)'],
+        ['🚢', 'Temu 출항', '11-30 저녁 선적 출항 (12-08 이후 도착 시 5,300원 크레딧)'],
+        ['💰', '네이버페이', '잔액 14,251원 · 적립 예정 588원 · 작성 가능 리뷰 0건'],
         ['🛒', '쿠팡체험단', '0원 냉장고 앱 리뷰 완료 · 남은 대기 113건']
       ],
-      note: '패티몰드 도착하면 사진 찍어서 구매확정이랑 리뷰(+506원) 바로 챙길게요.'
+      note: '재료나 패티몰드 도착하면 구매확정이랑 리뷰 바로 챙길게요.'
     },
     family: {
-      emoji: '📅', name: '가족 · 일정', meta: '파트 5 · 일요일',
-      intro: '오늘은 일정이 비어 있어요. 다만 아침 빙판길만 조심하세요!',
+      emoji: '📅', name: '가족 · 일정', meta: '파트 5 · 화요일',
+      intro: '오늘은 캘린더 일정이 비어 있어요. 어제 12-07 미팅 하나가 새로 올라왔어요.',
       rows: [
-        ['🌨️', '11-29 (일)', '곡성 맑음 1~9℃ · 미세먼지 좋음 · 아침 빙판길 주의'],
-        ['🥧', '11-30 (월)', '가랑드파이 8구 7박스 (시각 확인 필요)'],
-        ['🎂', '12-02 (수)', '오후 삼기 케이크체험'],
+        ['✨', '오늘 12-01 (화)', '등록된 일정 없음'],
+        ['🎂', '12-02 (수) 오후', '삼기 케이크체험 (밤부터 비 예보 60%)'],
         ['🏥', '12-04 (금) 12:00', '광주 병원 예약'],
-        ['🎮', '12-05 (토)', '화순금호리조트 이스포츠행사 옥과']
+        ['🎮', '12-05 (토)', '화순금호리조트 이스포츠행사 옥과 (비 예보 80%)'],
+        ['🚐', '12-07 (월) 오후 2시', '인구정책과+탑차 미팅 (어제 새로 등록 · 비 예보 71%)']
       ],
-      note: '밤사이 전남권 비·눈으로 다리나 그늘진 길에 살얼음이 낄 수 있으니 외출 시 조심하세요!'
+      note: '12-02랑 12-07은 제목 시간과 다르게 08:00으로 등록돼 있어서 브리핑에도 제목 시각 기준으로 적었어요.'
     },
     lounge: {
-      emoji: '☕', name: '라운지', meta: '일요일 아침 휴식',
-      intro: '오늘 일정은 비어 있고 공기도 좋아요. 놀이터 매트엔 짱아가 인형이랑 놀고 있어요.',
+      emoji: '☕', name: '라운지', meta: '12월 첫날 화요일',
+      intro: '오늘은 7~16℃로 어제보다 아침이 훨씬 덜 춥고 미세먼지도 좋아요.',
       rows: [
-        ['👶', '짱아', '미끄럼틀 옆 매트에서 인형 안고 놀고 있어요'],
-        ['🌤️', '오늘 날씨', '곡성 맑음 1~9℃ · 미세먼지 좋음 · 아침 빙판길만 조심'],
-        ['🍵', '일요일', '오전엔 따뜻하게 집에서 쉬고, 오후엔 햇살 좋네요'],
-        ['🐰', '주디 톤 응원', '“오늘 09:00 블로그 3편이랑 설문은 제가 알아서 굴릴게요!”']
+        ['👶', '짱아', '미끄럼틀 옆 매트에서 12월 첫날 응원 중이에요'],
+        ['☁️', '오늘 날씨', '곡성 흐림 7~16℃ · 강수 0% · 미세먼지 좋음'],
+        ['☔', '주간 비 예보', '내일(12-02) 밤부터 수·금·토·일·월 비 소식 잦음'],
+        ['🐰', '주디 톤 응원', '“오늘 10시 애드포스트 재신청 내가 야무지게 챙겨 둘게!”']
       ],
-      note: '편안한 일요일 보내세요 ☕'
+      note: '기분 좋은 12월 시작하자! ☕'
     }
   };
 
@@ -833,22 +927,8 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
   var sheet = $('#sheet'), backdrop = $('#backdrop'), body = $('#sheetBody');
   var lastFocus = null;
 
-  function openPart(key) {
-    var p = PARTS[key];
-    if (!p) return;
-    var rows = p.rows.map(function (r) {
-      return '<div class="row"><div class="ic">' + r[0] + '</div><div class="tx"><b>' +
-        r[1] + '</b>' + r[2] + '</div></div>';
-    }).join('');
-    body.innerHTML =
-      '<div class="sheet-head"><div class="sheet-em">' + p.emoji + '</div>' +
-      '<div><h3 id="sheetTitle">' + p.name + '</h3><div class="meta">' + p.meta + '</div></div>' +
-      '<button class="close" id="sheetX" aria-label="닫기">✕</button></div>' +
-      '<p class="intro">' + p.intro + '</p>' +
-      '<div class="rowlist">' + rows + '</div>' +
-      '<div class="note">얀의 한마디 — ' + p.note + '</div>' +
-      (key === 'chief' ? '<button class="cta ghost" type="button" data-jump="ask">⚡ 얀에게 시키기</button>' : '') +
-      (key === 'chief' || key === 'family' ? '<button class="cta ghost" type="button" data-jump="plan">📅 일정 등록하기</button>' : '');
+  function presentSheet(html) {
+    body.innerHTML = html;
     sheet.scrollTop = 0;
     lastFocus = document.activeElement;
     backdrop.classList.add('open');
@@ -856,6 +936,27 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
     document.body.style.overflow = 'hidden';
     var x = $('#sheetX');
     if (x) x.addEventListener('click', closeSheet);
+    sheet.setAttribute('tabindex', '-1');
+    setTimeout(function () { sheet.focus({ preventScroll: true }); }, 60);
+  }
+
+  function openPart(key) {
+    var p = PARTS[key];
+    if (!p) return;
+    var rows = p.rows.map(function (r) {
+      return '<div class="row"><div class="ic">' + r[0] + '</div><div class="tx"><b>' +
+        r[1] + '</b>' + r[2] + '</div></div>';
+    }).join('');
+    presentSheet(
+      '<div class="sheet-head"><div class="sheet-em">' + p.emoji + '</div>' +
+      '<div><h3 id="sheetTitle">' + p.name + '</h3><div class="meta">' + p.meta + '</div></div>' +
+      '<button class="close" id="sheetX" aria-label="닫기">✕</button></div>' +
+      '<p class="intro">' + p.intro + '</p>' +
+      '<div class="rowlist">' + rows + '</div>' +
+      '<div class="note">얀의 한마디 — ' + p.note + '</div>' +
+      (key === 'chief' ? '<button class="cta ghost" type="button" data-jump="ask">⚡ 얀에게 시키기</button>' : '') +
+      (key === 'chief' || key === 'family' ? '<button class="cta ghost" type="button" data-jump="plan">📅 일정 등록하기</button>' : '')
+    );
     var jb = body.querySelector('[data-jump]');
     if (jb) jb.addEventListener('click', function () {
       var target = jb.dataset.jump;
@@ -867,8 +968,6 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
         if (inp) setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }, 420);
       }, 320);
     });
-    sheet.setAttribute('tabindex', '-1');
-    setTimeout(function () { sheet.focus({ preventScroll: true }); }, 60);
   }
   function closeSheet() {
     backdrop.classList.remove('open');
@@ -885,17 +984,268 @@ button:focus-visible{outline:2px solid #C08A62;outline-offset:2px}
     if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
   });
 
+  /* ---------------- 📅 경품 달력 ---------------- */
+  var CAL_YEAR = 2026, CAL_MONTH = 12;
+
+  /* 발표일이 잡힌 공공기관 설문 [월-일, 기관, 설문·이벤트, 경품·인원, 응모일] */
+  var SURVEY_DEC = [
+    ['12-01', '농식품정보누리', '홈페이지 만족도 조사 이벤트', '소정의 경품 40명', '11-20'],
+    ['12-01', '포천시', '포천웹툰 53화 영상 퀴즈', '올리브영 1만원 100명', '11-29'],
+    ['12-01', '괴산군장애인복지관', '장애인 고용캠페인 퀴즈', 'CU편의점 쿠폰 80명', '11-25'],
+    ['12-02', '부천시', '생생부천 11월 스마트 안전 퀴즈', '아메리카노 50명', '11-28'],
+    ['12-02', '인천광역시', '영상미디어 시민 만족도', '아메리카노 50명', '11-24'],
+    ['12-02', '국립인천해양박물관', 'SNS 만족도 조사', '아메리카노 100명 · 개별 연락', '11-24'],
+    ['12-02', '한국해양교통안전공단', 'MTIS 이용 만족도', '편의점 쿠폰', '11-26'],
+    ['12-02', '보조금통합포털', '2026 만족도 설문조사', '모바일 기프티콘 1만원 50명', '11-19'],
+    ['12-03', '한국관광공사', 'DMZ 평화관광 테마관 만족도', '올리브영 1만원 100명', '11-30'],
+    ['12-03', '속초시', '2026 속초시 10대뉴스 투표', '편의점 3만원 100명', '11-29'],
+    ['12-03', '환경보건포털', '시스템·콘텐츠 만족도', 'BHC 뿌링클 100명', '11-21'],
+    ['12-04', '한국소비자원', '참가격 똑똑한 장보기 퀴즈', '디지털 온누리 1만원 40명·5천원 160명', '11-29'],
+    ['12-04', '부산관광공사', '비짓부산 AI 여행 코스 체험', '지류 온누리 1만원 30명', '11-29'],
+    ['12-04', '한국콘텐츠진흥원', '공공데이터 수요조사', '배민 1만원 200명', '11-29'],
+    ['12-04', '유유기지 부평', '하반기 공간 이용 만족도', '음료 기프티콘 30명', '11-28'],
+    ['12-04', '대한민국 정부', '청년정책무비 설문 이벤트', '문상 1만원 10명·아이스크림 20명', '11-29'],
+    ['12-04', '국립중앙도서관', 'SNS 이용자 만족도', '커피 교환권 100명', '11-27'],
+    ['12-04', '국가데이터처', 'SGIS 퀴즈 이벤트 3차', '모바일 1만원 120명', '11-23'],
+    ['12-04', '국립한글박물관', '누리집 이용자 만족도', '음료 1만원 100명', '11-21'],
+    ['12-04', '중앙취업지원센터', '소식지 특별하게 독자 만족도', '메가커피 5천원 60명', '11-21'],
+    ['12-04', '부산시립시민도서관', '원북원부산 모니터링', '커피 200명', '11-18'],
+    ['12-07', '한복진흥센터', '2026 SNS 만족도', '올리브영 2만원 25명', '11-29'],
+    ['12-07', '제주관광빅데이터플랫폼', '2차 만족도 조사', '네이버페이 1만원 100명', '11-28'],
+    ['12-07', '국립해양측위정보원', '기관인지도·홍보 설문', '모바일 1만원 10명', '11-29'],
+    ['12-07', '산림청', 'I LOVE WOOD 설문조사', 'GS25 5천원 100명', '11-27'],
+    ['12-07', '한국건설기술연구원', '대표 홈페이지 만족도', '투썸 아메리카노 100명', '11-27'],
+    ['12-07', '전통문화포털', '이용자 만족도', '편의점 3천원 150명', '11-22'],
+    ['12-08', '경기문화재단', 'GGC 청취자 설문조사', '다이소 2만원 100명 · 개별 연락', '11-29'],
+    ['12-09', '국립농업박물관', '콘텐츠 만족도 조사', 'Npay포인트 1만원 15명', '11-30'],
+    ['12-09', '원자력안전정보공유포털', '홍보·콘텐츠 접촉 설문', '올리브영 1만원 100명', '11-30'],
+    ['12-09', '경기관광공사', '경기관광 플랫폼 만족도', '여기어때 5만원 50명·컴포즈 500명', '11-27'],
+    ['12-09', '경북문화관광공사', '웰니스 관광지 투표', '에어팟 프로3 1명·올리브영 5만원 4명 외 · 개별 연락', '11-27'],
+    ['12-09', '강릉시', '대표홈페이지 이용실태·만족도', '모바일 커피 1만원 30명', '11-24'],
+    ['12-09', '세종시교육청', '하반기 세종교육 홍보 만족도', '신세계 5만원 등 113명', '11-23'],
+    ['12-10', '서울시평생교육진흥원', '브랜드 인식·홍보 만족도', '올리브영 1만원 30명', '11-30'],
+    ['12-11', '한국관광공사', '야간관광 밤밤곡곡 테마관', '올리브영 3만원 3명·네이버페이 5천원 100명', '11-30'],
+    ['12-11', '국가철도공단', '철길로 미래로 독자 만족도', '기프티콘 1만원 10명', '11-30'],
+    ['12-11', '통일부', '2026 북한정보포털 설문', '모바일 상품권 300명', '11-29'],
+    ['12-11', '대한민국 정부', '어르신 지원 정책 설문', '백화점 1만원 10명·베이커리 20명·편의점 150명', '11-29'],
+    ['12-11', '서산시', 'SNS 채널 만족도', '네이버페이 1만원 100명', '11-29'],
+    ['12-11', '부천시', '2026 부천시 10대뉴스 투표', '컴포즈커피 50명', '11-28'],
+    ['12-14', '국민연금공단', '2026 홈페이지 만족도', '블루투스 무선이어폰 100명', '11-30'],
+    ['12-14', '환경부 국가가뭄정보포털', '사용자 만족도', '갤럭시 버즈4 프로 1명·에어팟5 2명·스타벅스 100명', '11-30'],
+    ['12-14', '장성군', '필암서원 프로그램 만족도', '쿠폰 1만원 50명', '11-29'],
+    ['12-14', '국립중앙도서관', '하반기 대표누리집 만족도', '커피 교환권 100명', '11-22'],
+    ['12-15', '문화체육관광부', '문화셈터·국가승인통계 만족도', '올리브영 1만원 50명', '11-30'],
+    ['12-16', '한국여성인권진흥원', '디지털 성범죄 예방 안내서 만족도', '카페 기프티콘 5천원 200명', '11-26'],
+    ['12-18', '학교폭력예방교육지원센터', '홈페이지 이용자 만족도', '1만원권 상품권', '11-30'],
+    ['12-18', '한국에너지정보문화재단', '사이트·E2U 홍보캠페인', '맥북 네오 1명·에어팟 프로3 2명·올리브영 10명', '11-29']
+  ];
+
+  /* 발표일이 잡힌 유튜브 댓글 경품 [월-일, 채널, 경품, 응모일, 비고] */
+  var YT_DEC = [
+    ['12-02', '오도키', '씽크웨이 토체프 V3 CP 1대', '11-29', ''],
+    ['12-06', '오도키', '스웍그키 트랜지션106 1대', '11-29', ''],
+    ['12-10', '해용', '필립스 휴·위즈 스마트 조명', '11-29', '댓글만 · 폼 보류'],
+    ['12-11', '노랑돌', 'Yunzii C98 cake meow', '11-29', ''],
+    ['12-18', '노랑돌', '씽크웨이 토체프 V3 CP 1대', '11-29', ''],
+    ['12-19', '라떼크', '브라더 라벨프린터 (영상 표기 키보드)', '11-29', ''],
+    ['12-24', '라떼크', 'AULA 독거미 크리스탈 키보드 9명', '11-29', '']
+  ];
+
+  /* 주간·월중 예정 [시점, 기관, 설문·이벤트, 경품·인원, 응모일, 아이콘] */
+  var SOON = [
+    ['12월 첫째 주', '광주 북구', '대표 홈페이지 만족도', '네이버페이 5천원 180명', '11-21', '🎁'],
+    ['12월 셋째 주', '산림청', '개청 60주년 캐치프레이즈 공모', '3만원 상품권 50명', '11-28', '🎁'],
+    ['12월 중', '중랑구', '2026 중랑구 10대뉴스 투표', '서울사랑상품권 1만원 200명', '11-28', '🎁'],
+    ['12월 중', '행정안전부', '착한가격업소 이용자 만족도', '편의점 5천원 100명·아이스크림 3명', '11-28', '🎁'],
+    ['12월 중', '서울시농수산식품공사', '유통정보 홈페이지 만족도', '서울사랑상품권 5천원 400명', '11-27', '🎁'],
+    ['12월 초 라이브', '북치', '토체프 V3 CP 구독자 이벤트', '씽크웨이 토체프 V3 CP 1대', '11-29', '📺']
+  ];
+
+  /* 발표일 미정·개별 연락 대기 [상태, 기관, 설문·이벤트, 경품·인원, 응모일] */
+  var TBD = [
+    ['미표기', '영상물등급위원회', '누리집 만족도 조사', '영화관람권 추첨 · 인원 미표기', '11-30'],
+    ['개별 연락', '중앙응급의료센터', 'SNS 이용·만족도 조사', '네이버페이 1만원 5명·메가커피 30명', '11-30'],
+    ['미표기', '한국도로교통공단', '대표홈페이지 고객만족도', '디지털 온누리 1만원·3만원', '11-30'],
+    ['미기재', '보건복지부', '신청주의 개선 정책브랜드 공모', '3만원 상품권 100명', '11-29'],
+    ['미기재', '광산구', '지속가능 일자리 정책 퀴즈', '모바일 교환권 1만원 200명', '11-29'],
+    ['미기재', '전남도박문제예방치유센터', '개소 기념 이벤트', '모바일 기프티콘 · 인원 미기재', '11-29'],
+    ['개별 문자', '종로구시설관리공단', 'ESG경영 이중 중대성 평가', '서울사랑상품권 1만원 40명', '11-29'],
+    ['공지 확인', '국립농업과학원', '대표홈페이지 사용편의성', '사은품 추첨 · 품목 미표기', '11-26'],
+    ['미기재', '옥천군', '관광브랜드 개발 의견수렴', '아메리카노 200명', '11-26'],
+    ['미기재', '질병관리청', '건강 궁금증 톡 이벤트', '모바일 커피 2만원 50명', '11-26'],
+    ['미기재', '국가유산진흥원', '홈페이지 이용자 만족도', '편의점 1만원 100명', '11-26'],
+    ['미공지', '국민권익위원회', '온라인행정심판 만족도', '모바일 기프티콘 1만원 100명', '11-27'],
+    ['개별 문자', '금융감독원', '홈페이지 이용 만족도', '네이버페이 1만원 500명', '11-24'],
+    ['미기재', '행정안전부', '대표 홈페이지 만족도', '경품 공지 미기재', '11-24'],
+    ['미기재', '중앙사회서비스원', '대표 홈페이지 만족도', '경품 공지 미기재', '11-24'],
+    ['미기재', '부천시', '시정소식지 복사골부천 만족도', '경품 공지 미기재', '11-24'],
+    ['미기재', '부천시', '시정홍보 인지도 설문', '경품 공지 미기재', '11-24'],
+    ['공지 참조', '한국출판문화산업진흥원', '출판N 독자 만족도', '경품 공지 참조', '11-24'],
+    ['미기재', '고용노동부', 'AI시대 고용노동정책 국민질문', '우수 질문 시상', '11-24'],
+    ['추후 공지', '한국가스기술공사', '대국민 인지도 조사', '포인트 5천원 30명', '11-23'],
+    ['개별 연락', '노사발전재단', '적극행정 우수사례 조사', '모바일 커피 5천원', '11-26'],
+    ['개별 연락', '노사발전재단', '혁신 실행과제 조사', '모바일 커피 5천원', '11-26'],
+    ['개별 연락', '국가아동권리보장원', 'ESG경영 이해관계자 설문', '커피 쿠폰', '11-26'],
+    ['미기재', '한국가스안전공사', '수소안전 국민의식조사', '커피 쿠폰 40명', '11-28'],
+    ['미기재', '데브키', 'VARO V108D 구독자 이벤트', 'VARO V108D 2대', '11-29']
+  ];
+
+  /* 11월 발표일이었는데 아직 명단이 없는 건 [기관, 설문·경품, 상황] */
+  var NOV_PENDING = [
+    ['부산시설공단', '공공데이터 설문 · 교촌 허니콤보 20명', '게시판 접속 차단'],
+    ['질병관리청', '하반기 대표누리집 만족도 · 문상 5천원 60명', '당첨 공지 없음'],
+    ['국립수산물품질관리원', '대표홈페이지 만족도 · 경품 미표기', '당첨 공지 없음'],
+    ['KTV 한국정책방송원', '홈페이지 만족도 · CU 1만원', '2026년 당첨 공지 없음'],
+    ['고양특례시', '소식지 독자 만족도 · 모바일 2만원 125명', '추후 공지'],
+    ['한국가스기술공사', '대국민 인지도 조사 · 포인트 5천원 30명', '게시 없음'],
+    ['국립식량과학원', '사용편의성 설문 · 품목 미표기', '설문 사이트 접속 차단'],
+    ['국립원예특작과학원', '사용편의성 설문 · 품목 미표기', '설문 사이트 접속 차단'],
+    ['한국철도공사(코레일)', '공공데이터 수요조사 · 모바일 5천원 100명', '공개 명단 없음'],
+    ['국립해양조사원', '누리집 만족도 · 햄버거 세트 130명', '당첨 공지 없음'],
+    ['광주교통공사', '2026 문화지하철 시민만족도', '게시판 게시 없음'],
+    ['광주교통공사', '2026 Best 시책 설문 · 음료 5천원 20명', '게시판 게시 없음'],
+    ['함안군', '으뜸 정책 10선 설문 · 상품권 1만원 100명', '발표일 미기재'],
+    ['국립농업과학원', '사용편의성 설문 · 사은품 추첨', '퀴즈 당첨자만 게시'],
+    ['대구광역시 북구', 'SNS 만족도 · 버거세트 50명', '인스타 게시 없음'],
+    ['파주시', '출판문화단지 기본계획 설문 · 커피 선착순 650명', '추첨 없음 · 종결']
+  ];
+
+  /* 명단 대조해서 미당첨 확정 [기관, 경품, 발표일] */
+  var NOV_MISSED = [
+    ['행복청', '네이버페이 1만원·BBQ·투썸', '11-27'],
+    ['서울시 라이브서울', '스타벅스 100명', '11-26'],
+    ['모두가 도시농부', '스타벅스 세트 30명', '11-27'],
+    ['비짓부산', '투썸 아메리카노 50명', '11-27'],
+    ['서울 한양도성', '메가커피 100명', '11-26'],
+    ['전남광주교육1TV', '현장탐방 배민 1만원 100명', '11-24'],
+    ['전남광주교육1TV', '교육뉴스 배민 2만원 50명', '11-25']
+  ];
+
+  function dayList(md) {
+    var out = [];
+    SURVEY_DEC.forEach(function (r) {
+      if (r[0] === md) out.push({ ic: '🎁', t: r[1], s: r[2], p: r[3], a: r[4], n: '' });
+    });
+    YT_DEC.forEach(function (r) {
+      if (r[0] === md) out.push({ ic: '📺', t: r[1], s: '유튜브 댓글 이벤트', p: r[2], a: r[3], n: r[4] || '' });
+    });
+    return out;
+  }
+
+  function todayMd() {
+    var now = new Date();
+    if (now.getFullYear() === CAL_YEAR && now.getMonth() + 1 === CAL_MONTH) {
+      return pad2(CAL_MONTH) + '-' + pad2(now.getDate());
+    }
+    return '12-01';
+  }
+
+  function openDay(md) {
+    var items = dayList(md);
+    if (!items.length) { toast('이 날은 발표 일정이 없어요 📅'); return; }
+    var m = parseInt(md.slice(0, 2), 10), d = parseInt(md.slice(3), 10);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(CAL_YEAR, m - 1, d).getDay()];
+    var ns = 0, ny = 0;
+    items.forEach(function (it) { if (it.ic === '📺') ny++; else ns++; });
+    var rows = items.map(function (it) {
+      return '<div class="row"><div class="ic">' + it.ic + '</div><div class="tx"><b>' + esc(it.t) + '</b>' +
+        esc(it.s) + '<br><span class="pz">' + esc(it.p) + ' · 응모 ' + esc(it.a) +
+        (it.n ? ' · ' + esc(it.n) : '') + '</span></div></div>';
+    }).join('');
+    presentSheet(
+      '<div class="sheet-head"><div class="sheet-em">📅</div>' +
+      '<div><h3 id="sheetTitle">' + m + '월 ' + d + '일 (' + wd + ')</h3>' +
+      '<div class="meta">발표 예정 ' + items.length + '건 · 설문 ' + ns + (ny ? ' · 유튜브 ' + ny : '') + '</div></div>' +
+      '<button class="close" id="sheetX" aria-label="닫기">✕</button></div>' +
+      '<div class="rowlist">' + rows + '</div>' +
+      '<div class="note">발표일은 기관 공지 기준이에요. 명단이 늦게 올라오면 다음 날 09:30 확인에서 다시 봐요. 🐰</div>'
+    );
+  }
+
+  function buildCalendar() {
+    var grid = $('#calGrid');
+    if (!grid) return;
+    var tm = todayMd();
+    var html = ['일', '월', '화', '수', '목', '금', '토'].map(function (w, i) {
+      return '<div class="caldow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>';
+    }).join('');
+    var start = new Date(CAL_YEAR, CAL_MONTH - 2, 29); /* 2026-11-29 (일) */
+    for (var i = 0; i < 35; i++) {
+      var dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var m = dt.getMonth() + 1, dd = dt.getDate();
+      var md = pad2(m) + '-' + pad2(dd);
+      var out = m !== CAL_MONTH;
+      var items = out ? [] : dayList(md);
+      var ny = 0;
+      items.forEach(function (it) { if (it.ic === '📺') ny++; });
+      var cls = 'cell' + (out ? ' out' : '') + (items.length ? ' has' : '') + (md === tm ? ' today' : '');
+      html += '<button type="button" class="' + cls + '" data-md="' + md + '"' +
+        (items.length ? '' : ' tabindex="-1"') +
+        ' aria-label="' + m + '월 ' + dd + '일' + (items.length ? ' 발표 ' + items.length + '건' : ' 일정 없음') + '">' +
+        '<span class="n">' + dd + '</span>' +
+        (items.length ? '<span class="cnt">' + items.length + '</span>' : '') +
+        (ny ? '<span class="yts">📺</span>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.cell') : null;
+      if (!b || b.classList.contains('out') || !b.classList.contains('has')) return;
+      $$('.cell.sel', grid).forEach(function (c) { c.classList.remove('sel'); });
+      b.classList.add('sel');
+      openDay(b.dataset.md);
+    });
+    var hint = $('#calHint');
+    if (hint) hint.textContent = '오늘 ' + tm.replace('-', '/') + ' · 발표 ' + dayList(tm).length + '건 · 날짜를 누르면 상세가 열려요';
+    var total = SURVEY_DEC.length + YT_DEC.length;
+    ['#decCount', '#decCount2'].forEach(function (s) { var el = $(s); if (el) el.textContent = total; });
+  }
+
+  function renderPrizeLists() {
+    var el = $('#soonList');
+    if (el) el.innerHTML = SOON.map(function (r) {
+      return '<div class="row"><div class="ic">' + r[5] + '</div><div class="tx"><b>' + esc(r[1]) +
+        '<span class="tag">' + esc(r[0]) + '</span></b>' + esc(r[2]) +
+        '<br><span class="pz">' + esc(r[3]) + ' · 응모 ' + esc(r[4]) + '</span></div></div>';
+    }).join('');
+
+    el = $('#tbdList');
+    if (el) el.innerHTML = TBD.map(function (r) {
+      return '<div class="row"><div class="ic">⏳</div><div class="tx"><b>' + esc(r[1]) +
+        '<span class="tag">' + esc(r[0]) + '</span></b>' + esc(r[2]) +
+        '<br><span class="pz">' + esc(r[3]) + ' · 응모 ' + esc(r[4]) + '</span></div></div>';
+    }).join('');
+
+    el = $('#novPending');
+    if (el) el.innerHTML = NOV_PENDING.map(function (r) {
+      return '<div class="row"><div class="ic">📭</div><div class="tx"><b>' + esc(r[0]) + '</b>' + esc(r[1]) +
+        '<br><span class="pz">' + esc(r[2]) + '</span></div></div>';
+    }).join('');
+
+    el = $('#novMissed');
+    if (el) el.innerHTML = NOV_MISSED.map(function (r) {
+      return '<div class="row"><div class="ic">✅</div><div class="tx"><b>' + esc(r[0]) + '</b>' + esc(r[1]) +
+        '<br><span class="pz">발표 ' + esc(r[2]) + ' · 명단 대조 완료</span></div></div>';
+    }).join('');
+
+    var c1 = $('#cntSoon'); if (c1) c1.textContent = SOON.length + '건';
+    var c2 = $('#cntTbd'); if (c2) c2.textContent = TBD.length + '건';
+  }
+
+  buildCalendar();
+  renderPrizeLists();
+  window.__andaDay = openDay;
+
   /* ---------------- memos ---------------- */
   var MEMO_KEY = 'anda-office-memos-v1';
   var list = $('#memoList'), input = $('#memoInput'), count = $('#memoCount');
 
   var PRESET = [
-    { text: '11-30(월) 가랑드파이 8구 7박스 준비 및 시각 확인', done: false },
-    { text: '12-01(화) 10:00 미리캔버스 20종 · 애드포스트 확인', done: false },
+    { text: '12-01(화) 10:00 애드포스트 재신청 확인', done: false },
+    { text: 'GitHub Anda 저장소 Private 전환 누르기', done: false },
+    { text: '미리캔버스 디자인허브 정산 정보 입력하기', done: false },
+    { text: '아시아나 마일리지 통합(12-17 마감) 확인', done: false },
     { text: '12-02(수) 오후 삼기 케이크체험', done: false },
-    { text: '12-04(금) 12:00 광주 병원 예약', done: false },
-    { text: '12-05(토) 화순금호리조트 이스포츠행사 옥과', done: false },
-    { text: '유튜브 경품용 구글 계정 확인하기', done: false }
+    { text: '12-07(월) 오후 2시 인구정책과+탑차 미팅', done: false }
   ];
 
   function load() {
